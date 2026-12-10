@@ -520,7 +520,7 @@ loadCloud=async function(){
   sb.from('experience_likes').select('experience_id,user_id'),
   sb.from('experience_comments').select('id,experience_id,author_id,body,created_at').order('created_at',{ascending:true}).limit(500),
   sb.from('experience_requests').select('id,experience_id,requester_id,status,created_at').limit(500),
-  sb.from('direct_messages').select('id,sender_id,recipient_id,body,created_at').or(`sender_id.eq.${uid},recipient_id.eq.${uid}`).order('created_at',{ascending:true}).limit(500),
+  sb.from('direct_messages').select('id,sender_id,recipient_id,body,created_at,read_at').or(`sender_id.eq.${uid},recipient_id.eq.${uid}`).order('created_at',{ascending:false}).limit(500),
   sb.from('vyva_notifications').select('id,actor_id,kind,reference_id,body,read_at,created_at').eq('recipient_id',uid).order('created_at',{ascending:false}).limit(100),
   sb.from('post_reposts').select('post_id,user_id,created_at').order('created_at',{ascending:false}).limit(200)
  ];
@@ -555,7 +555,7 @@ async function repostPost(id){const {error}=await sb.from('post_reposts').insert
 function messages(){
  const peers=[...new Set(social.messages.flatMap(m=>[m.sender_id,m.recipient_id]).filter(id=>id!==authUser?.id))].filter(id=>!cloud.blocked.includes(id));
  const selected=social.chatWith,thread=social.messages.filter(m=>(m.sender_id===authUser?.id&&m.recipient_id===selected)||(m.recipient_id===authUser?.id&&m.sender_id===selected));
- return `<div class="section"><button class="setting-back" onclick="go('feed')">${icon('back')} Voltar</button><h1 class="heading">Mensagens</h1>${selected?`<button class="pill" onclick="social.chatWith=null;render()">← Conversas</button><h3>${esc(profileName(selected))}</h3><div class="chat-messages" style="min-height:200px;max-height:55dvh">${thread.map(m=>`<div class="bubble ${m.sender_id===authUser?.id?'mine':''}">${v63Message(m)}</div>`).join('')||'<p class="sub">Comece a conversa.</p>'}</div><form class="comment-form" onsubmit="sendDM(event)"><input class="field" name="body" maxlength="2000" placeholder="Mensagem" required><button>Enviar</button></form>`:`<h3>Conversas</h3>${peers.map(id=>`<button class="setting-row" onclick="social.chatWith='${id}';render()">${icon('user')}<span>${esc(profileName(id))}</span>${icon('chevron')}</button>`).join('')||'<p class="sub">Nenhuma conversa ainda. Abra o perfil de alguém para começar.</p>'}`}</div>`;
+ return `<div class="section"><button class="setting-back" onclick="go('feed')">${icon('back')} Voltar</button><h1 class="heading">Mensagens</h1>${selected?`<button class="pill" onclick="social.chatWith=null;render()">← Conversas</button><h3>${esc(profileName(selected))}</h3><div class="chat-messages" style="min-height:200px;max-height:55dvh">${thread.slice().reverse().map(m=>`<div class="bubble ${m.sender_id===authUser?.id?'mine':''}">${v63Message(m)}</div>`).join('')||'<p class="sub">Comece a conversa.</p>'}</div><form class="comment-form" onsubmit="sendDM(event)"><input class="field" name="body" maxlength="2000" placeholder="Mensagem" required><button>Enviar</button></form>`:`<h3>Conversas</h3>${peers.map(id=>`<button class="setting-row" onclick="social.chatWith='${id}';render()">${icon('user')}<span>${esc(profileName(id))}</span>${icon('chevron')}</button>`).join('')||'<p class="sub">Nenhuma conversa ainda. Abra o perfil de alguém para começar.</p>'}`}</div>`;
 }
 function startChat(id){if(cloud.blocked.includes(id))return toast('Usuário bloqueado');social.chatWith=id;go('messages')}
 async function sendDM(event){event.preventDefault();const form=event.target,body=form.elements.body.value.trim();if(!body||!social.chatWith)return;const {error}=await sb.from('direct_messages').insert({sender_id:authUser.id,recipient_id:social.chatWith,body});if(error)return cloudError(error);await loadCloud();form.reset()}
@@ -755,7 +755,7 @@ readNotice=async function(id){const n=social.notifications.find(v=>v.id===id);if
 
 
 let dailyAI=null,dailyAIBusy=false;
-async function generateDailyAI(){if(dailyAIBusy||!authUser)return;dailyAIBusy=true;try{const {data,error}=await sb.functions.invoke('vyva-ai',{body:{messages:[{role:'user',content:`Sugira uma única experiência concreta para hoje, em até 20 palavras, uma única frase direta, sem título, lista, emoji ou formatação. Tempo: ${ideaTime} minutos. Orçamento: R$ ${ideaBudget}. Categoria: ${ideaCategory}.`}],preferences:{interests:state.interests||'',routine:state.routine||''}}});if(error||!data?.reply)throw Error('IA indisponível');dailyAI={owner:authUser.id,text:data.reply.trim().split(/\s+/).slice(0,25).join(" ")};render()}catch(e){toast('Não foi possível gerar uma ideia agora')}finally{dailyAIBusy=false}}
+async function generateDailyAI(){if(dailyAIBusy||!authUser)return;dailyAIBusy=true;try{const {data,error}=await sb.functions.invoke('vyva-ai',{body:{messages:[{role:'user',content:`Sugira uma única experiência concreta para hoje, em até 20 palavras, uma única frase direta, sem título, lista, emoji ou formatação. Tempo: ${ideaTime} minutos. Orçamento: R$ ${ideaBudget}. Categoria: ${ideaCategory}.`}],preferences:{interests:state.interests||'',routine:state.routine||''}}});if(error||!data?.reply)throw Error('IA indisponível');dailyAI={owner:authUser.id,text:data.reply.trim().split(/\s+/).slice(0,20).join(" ")};render()}catch(e){toast('Não foi possível gerar uma ideia agora')}finally{dailyAIBusy=false}}
 async function saveDailyAI(){if(dailyAI?.owner!==authUser?.id)return;const {error}=await sb.from('experiences').insert({creator_id:authUser.id,title:'Experiência sugerida pela IA',description:dailyAI.text,status:'want',visibility:'private'});if(error)return cloudError(error);dailyAI=null;await loadCloud();go('life')}
 const v5home=feed;feed=function(){return v5home()+`<div class="section"><button class="btn alt" onclick="generateDailyAI()">✦ Gerar experiência com IA</button>${dailyAI?.owner===authUser?.id&&dailyAI?`<div class="panel">${vyFormat(dailyAI.text)}<button class="btn" onclick="saveDailyAI()">Salvar experiência</button></div>`:''}<button class="btn alt" onclick="go('v5map')">Mapa de experiências</button><button class="btn alt" onclick="go('v5challenge')">Desafiar amigos</button><button class="btn alt" onclick="go('v5reminders')">Lembretes</button></div>`};
 const v5render=render;render=function(){v5render();if(page==='v5map')$('main').innerHTML=`<div class="section"><button class="btn alt" onclick="go('feed')">Voltar</button><h1>Descobrir lugares</h1><form onsubmit="event.preventDefault();document.getElementById('v5mapframe').src='https://maps.google.com/maps?q='+encodeURIComponent(this.elements.place.value)+'&output=embed'"><input class="field" name="place" required placeholder="Cidade, parque ou atividade"><button class="btn">Buscar</button></form><iframe id="v5mapframe" title="Mapa" style="width:100%;height:420px;border:0" loading="lazy"></iframe></div>`;if(page==='v5challenge')$('main').innerHTML=`<div class="section"><button class="btn alt" onclick="go('feed')">Voltar</button><h1>Desafiar amigos</h1><form onsubmit="sendV5Challenge(event)"><input class="field" name="title" required maxlength="200" placeholder="Qual é o desafio?"><select class="field" name="friend" required>${cloud.following.filter(id=>!cloud.blocked.includes(id)).map(id=>`<option value="${esc(id)}">${esc(profileName(id))}</option>`).join('')}</select><button class="btn">Enviar desafio</button></form></div>`;if(page==='v5reminders')$('main').innerHTML=`<div class="section"><button class="btn alt" onclick="go('feed')">Voltar</button><h1>Lembretes</h1><p>Experiências agendadas</p>${cloud.experiences.filter(x=>x.planned_for&&x.status!=='done').map(x=>`<div class="panel"><b>${esc(x.title)}</b><p>${esc(new Date(x.planned_for).toLocaleString('pt-BR'))}</p><button class="btn alt" onclick="downloadReminder('${x.id}')">Adicionar ao calendário</button></div>`).join('')||'<p>Nenhuma experiência agendada.</p>'}</div>`};
@@ -903,5 +903,63 @@ notifications=function(){return `<div class="section"><button class="btn alt" on
 if(sb)sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')document.querySelectorAll('dialog.v7-support').forEach(d=>d.close());});
 </script>
 
+<script>
+/* VYVA 7.5 — integração social e proteção de operações */
+const v75Busy = new Set();
+const v75UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function v75OpenPost(id){
+  if(!authUser || !v75UUID.test(id)) return;
+  const uid=authUser.id;
+  const {data,error}=await sb.from('posts').select('id,author_id,caption,image_path,music_title,visibility,created_at').eq('id',id).maybeSingle();
+  if(authUser?.id!==uid)return;
+  if(error||!data||cloud.blocked.includes(data.author_id))return toast('Publicação indisponível');
+  cloud.posts=cloud.posts.filter(p=>p.id!==id);cloud.posts.push(data);openPost(id);
+}
+/* Notificações: consultar o destino com as permissões da conta atual. */
+readNotice=async function(id){
+  const n=social.notifications.find(x=>x.id===id),uid=authUser?.id;
+  if(!n||!uid||v75Busy.has(id))return;
+  v75Busy.add(id);
+  try{
+    const {error}=await sb.from('vyva_notifications').update({read_at:new Date().toISOString()}).eq('id',id).eq('recipient_id',uid);
+    if(error)throw error;if(authUser?.id!==uid)return;n.read_at=new Date().toISOString();
+    if(n.kind==='message')return startChat(n.actor_id);
+    if(n.kind==='follow')return openOtherProfile(n.actor_id);
+    if(!n.reference_id)return toast('Notificação antiga sem destino registrado');
+    if(['post_like','post_comment','repost'].includes(n.kind)){
+      await v75OpenPost(n.reference_id);
+      if(n.kind==='post_comment'&&page==='post-detail'){const panel=$('comments-'+n.reference_id);if(panel)panel.hidden=false;}return;
+    }
+    if(['request','experience_comment','experience_like','invite'].includes(n.kind)){
+      const {data,error}=await sb.from('experiences').select('*').eq('id',n.reference_id).maybeSingle();
+      if(authUser?.id!==uid)return;if(error||!data||cloud.blocked.includes(data.creator_id))return toast('Experiência indisponível');
+      const target=data.creator_id===uid?cloud.experiences:cloud.publicExperiences;
+      if(!target.some(x=>x.id===data.id))target.push(data);return showExperienceSocial(data.id);
+    }
+    toast('Ação indisponível');render();
+  }catch(e){cloudError(e)}finally{v75Busy.delete(id)}
+};
+/* Chat: impedir envio simultâneo e consultar referências fora do feed. */
+const v75Preview=new Map();let v75PreviewOwner=null;
+function v75PostRef(body){const m=String(body).match(/^Compartilhou uma publicação: https?:\/\/[^\s]+#post-([a-f0-9-]+)$/i);return m&&v75UUID.test(m[1])?m[1]:null;}
+const v75Load=loadCloud;
+loadCloud=async function(){
+  const uid=authUser?.id;await v75Load();if(!uid||authUser?.id!==uid)return;
+  v75Preview.clear();v75PreviewOwner=uid;
+  const ids=[...new Set(social.messages.map(m=>v75PostRef(m.body)).filter(Boolean))];
+  if(ids.length){const {data,error}=await sb.from('posts').select('id,author_id,caption,image_path').in('id',ids);if(authUser?.id!==uid)return;if(!error)for(const p of data||[])if(!cloud.blocked.includes(p.author_id))v75Preview.set(p.id,p);}
+  if(page==='messages')render();
+};
+v63Message=function(m){const id=v75PostRef(m.body);if(!id)return esc(m.body);const p=v75PreviewOwner===authUser?.id?v75Preview.get(id):null;return p?`<button class="v63share" onclick="v75OpenPost('${id}')"><b>${esc(profileName(p.author_id))}</b>${p.image_path?`<img src="${esc(photoUrl(p.image_path))}" alt="Foto compartilhada" loading="lazy">`:''}<span>${esc(p.caption||'Publicação')}</span></button>`:`<button class="pill" onclick="v75OpenPost('${id}')">Abrir publicação compartilhada</button>`;};
+async function v75Send(body,peer){const uid=authUser?.id;if(!uid||!peer||cloud.blocked.includes(peer)||v75Busy.has('dm'))return false;v75Busy.add('dm');try{const {error}=await sb.from('direct_messages').insert({sender_id:uid,recipient_id:peer,body});if(error)throw error;return authUser?.id===uid;}catch(e){cloudError(e);return false;}finally{v75Busy.delete('dm')}}
+sendDM=async function(e){e.preventDefault();const f=e.target,body=f.elements.body.value.trim(),peer=social.chatWith;if(!body)return;const b=f.querySelector('button');b.disabled=true;try{if(await v75Send(body,peer)){f.reset();await loadCloud();}}finally{b.disabled=false;}};
+sendSharedPost=async function(){const id=sharedPostForChat,peer=social.chatWith;if(!id||!peer)return;if(await v75Send('Compartilhou uma publicação: '+location.origin+location.pathname+'#post-'+id,peer)){sharedPostForChat=null;await loadCloud();toast('Publicação enviada');}};
+/* Experiências: bloquear pedidos repetidos na interface. */
+const v75Request=requestExperience;
+requestExperience=async function(id){if(!authUser||v75Busy.has('req'+id)||social.requests.some(r=>r.experience_id===id&&r.requester_id===authUser.id))return toast('Solicitação já registrada ou em andamento');v75Busy.add('req'+id);try{await v75Request(id)}finally{v75Busy.delete('req'+id)}};
+/* Sessão: limpar referências de conversas e prévias. */
+if(sb)sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){v75Preview.clear();v75PreviewOwner=null;social.chatWith=null;social.messages=[];social.notifications=[];sharedPostForChat=null;dailyAI=null;v63ProfileTab='posts';}});
+
+</script>
 </body>
 </html>
