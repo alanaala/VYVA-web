@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYVA — Admin</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+header {
+  padding: 24px 6%;
+  border-bottom: 1px solid #252525;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+small {
+  color: #999;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px 20px;
+}
+
+.login {
+  max-width: 400px;
+  margin: 70px auto;
+  padding: 30px;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 20px;
+}
+
+input, button {
+  font: inherit;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 12px;
+  background: #191919;
+  color: white;
+  border: 1px solid #333;
+}
+
+button {
+  border: none;
+  background: white;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.login button {
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #282828;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.label {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.number {
+  font-size: 42px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  height: 230px;
+  gap: 5px;
+  padding-top: 30px;
+  border-bottom: 1px solid #333;
+}
+
+.bar {
+  background: white;
+  border-radius: 4px 4px 0 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #999;
+  font-size: 12px;
+}
+
+.message {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+a {
+  color: white;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">VYVA.</div>
+    <small>ADMINISTRATION</small>
+  </div>
+
+  <button id="logout" hidden>Sair</button>
+</header>
+
+<main>
+
+  <section id="login" class="login">
+    <h2>Acesso administrativo</h2>
+    <p class="message">
+      Entre com sua conta autorizada do VYVA.
+    </p>
+
+    <form id="loginForm">
+      <input id="email" type="email"
+        placeholder="Seu e-mail"
+        autocomplete="email" required>
+
+      <input id="password" type="password"
+        placeholder="Sua senha"
+        autocomplete="current-password" required>
+
+      <button id="loginButton" type="submit">
+        Entrar
+      </button>
+    </form>
+
+    <p id="loginMessage" class="message"
+       role="status"></p>
+  </section>
+
+  <section id="dashboard" hidden>
+
+    <small>VISÃO GERAL</small>
+    <h1>Painel administrativo</h1>
+
+    <p class="message">
+      Acompanhe o crescimento do VYVA.
+    </p>
+
+    <div class="actions">
+      <button id="refresh">Atualizar dados</button>
+      <button id="export">Exportar relatório</button>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="label">Usuários cadastrados</div>
+        <div class="number" id="users">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Novos usuários — 7 dias</div>
+        <div class="number" id="new7">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Logins nas últimas 24h</div>
+        <div class="number" id="login24">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Publicações</div>
+        <div class="number" id="posts">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Experiências criadas</div>
+        <div class="number" id="experiences">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Experiências concluídas</div>
+        <div class="number" id="done">—</div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h2>Crescimento do VYVA</h2>
+      <small>Novos cadastros nos últimos 30 dias</small>
+
+      <div id="chart" class="chart"></div>
+
+      <div class="chart-labels">
+        <span>30 dias atrás</span>
+        <span>Hoje</span>
+      </div>
+    </div>
+
+    <p id="updated" class="message" role="status"></p>
+
+  </section>
+
+</main>
+
+<footer>
+  VYVA © — Menos vontade guardada.
+  Mais vida acontecendo.
+</footer>
+
+<script>
+const sb = window.supabase.createClient(
+  'https://thgyquycrxcxlgsrbbgs.supabase.co',
+  'sb_publishable_b7JAHOLVNQ4gbq_icBoM7A__wI0xxSx',
+  {
+    auth: {
+      storageKey: 'vyva-admin-auth',
+      persistSession: true
+    }
+  }
+);
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+  'users', 'new7', 'login24',
+  'posts', 'experiences', 'done'
+];
+
+let metrics = null;
+let requestVersion = 0;
+
+function clearDashboard() {
+  metrics = null;
+  $('dashboard').hidden = true;
+  $('chart').replaceChildren();
+  $('updated').textContent = '';
+
+  fields.forEach(key => {
+    $(key).textContent = '—';
+  });
+}
+
+function showLogin(message = '') {
+  clearDashboard();
+  $('login').hidden = false;
+  $('logout').hidden = true;
+  $('loginMessage').textContent = message;
+}
+
+async function loadDashboard() {
+  const version = ++requestVersion;
+
+  clearDashboard();
+  $('refresh').disabled = true;
+
+  try {
+    const { data: { session } } =
+      await sb.auth.getSession();
+
+    if (version !== requestVersion) return;
+
+    if (!session) {
+      showLogin();
+      return;
+    }
+
+    const { data, error } =
+      await sb.rpc('vyva_admin_metrics');
+
+    if (version !== requestVersion) return;
+
+    if (error || !data) {
+      showLogin(
+        'Acesso negado ou falha ao carregar os dados.'
+      );
+
+      await sb.auth.signOut();
+      return;
+    }
+
+    metrics = data;
+
+    fields.forEach(key => {
+      $(key).textContent =
+        Number(data[key] || 0)
+          .toLocaleString('pt-BR');
+    });
+
+    const growth = Array.isArray(data.growth)
+      ? data.growth : [];
+
+    const max = Math.max(
+      1,
+      ...growth.map(item => Number(item.count) || 0)
+    );
+
+    growth.forEach(item => {
+      const bar = document.createElement('div');
+      const count = Number(item.count) || 0;
+
+      bar.className = 'bar';
+
+      bar.style.height =
+        Math.max(0, count / max * 100) + '%';
+
+      bar.title = item.day + ': ' +
+        count + ' novos usuários';
+
+      $('chart').appendChild(bar);
+    });
+
+    $('login').hidden = true;
+    $('dashboard').hidden = false;
+    $('logout').hidden = false;
+
+    $('updated').textContent =
+      'Última atualização: ' +
+      new Date().toLocaleString('pt-BR');
+
+  } catch (error) {
+    if (version === requestVersion) {
+      showLogin('Falha de conexão. Tente novamente.');
+    }
+  } finally {
+    $('refresh').disabled = false;
+  }
+}
+
+$('loginForm').addEventListener(
+  'submit',
+  async event => {
+    event.preventDefault();
+
+    $('loginButton').disabled = true;
+    $('loginMessage').textContent = 'Verificando...';
+
+    try {
+      const { error } =
+        await sb.auth.signInWithPassword({
+          email: $('email').value.trim(),
+          password: $('password').value
+        });
+
+      $('password').value = '';
+
+      if (error) {
+        showLogin('E-mail ou senha inválidos.');
+        return;
+      }
+
+      await loadDashboard();
+
+    } catch {
+      showLogin('Falha de conexão.');
+    } finally {
+      $('loginButton').disabled = false;
+    }
+  }
+);
+
+$('logout').onclick = async () => {
+  requestVersion++;
+  showLogin();
+
+  const { error } = await sb.auth.signOut();
+
+  if (error) {
+    $('loginMessage').textContent =
+      'Não foi possível encerrar a sessão. Tente novamente.';
+  }
+};
+
+$('refresh').onclick = loadDashboard;
+
+$('export').onclick = () => {
+  if (!metrics) return;
+
+  const rows = [
+    ['Indicador', 'Total'],
+    ['Usuários', metrics.users],
+    ['Novos usuários em 7 dias', metrics.new7],
+    ['Logins em 24 horas', metrics.login24],
+    ['Publicações', metrics.posts],
+    ['Experiências', metrics.experiences],
+    ['Experiências concluídas', metrics.done]
+  ];
+
+  const csv = '\uFEFF' +
+    rows.map(row => row.join(';')).join('\n');
+
+  const blob = new Blob([csv], {
+    type: 'text/csv;charset=utf-8;'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'VYVA-relatorio.csv';
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+sb.auth.onAuthStateChange(event => {
+  if (event === 'SIGNED_OUT') {
+    requestVersion++;
+    showLogin();
+  }
+});
+
+loadDashboard();
+</script>
+
+</body>
+</html>
