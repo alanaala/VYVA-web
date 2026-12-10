@@ -2,182 +2,169 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYVA — Admin 2.0</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYVA Admin 3.0</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 body{
   margin:0;
   background:#080808;
   color:#fff;
-  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  font:15px system-ui;
 }
+[hidden]{display:none!important}
 header{
+  padding:24px 5%;
+  border-bottom:1px solid #333;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:24px 5%;
-  border-bottom:1px solid #252525;
 }
-.logo{
+strong.logo{
   font-size:30px;
-  font-weight:900;
   letter-spacing:-2px;
 }
-small,.muted{color:#999}
-button,input{font:inherit}
+small,p{color:#aaa}
+button,input,select,textarea{
+  font:inherit;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #444;
+}
 button{
   background:white;
   color:black;
-  padding:12px 18px;
-  border:0;
-  border-radius:10px;
   cursor:pointer;
   font-weight:600;
 }
 button:disabled{opacity:.5}
-input{
+input,select,textarea{
   background:#171717;
-  border:1px solid #333;
-  border-radius:10px;
   color:white;
-  padding:14px;
-  width:100%;
+  max-width:100%;
 }
+form{display:grid;gap:12px}
 .login{
   max-width:400px;
-  margin:70px auto;
-  background:#111;
-  border:1px solid #292929;
-  border-radius:20px;
-  padding:30px;
+  margin:60px auto;
+  padding:25px;
+  border:1px solid #333;
+  border-radius:16px;
 }
-.login input{margin-bottom:12px}
-.login button{width:100%}
 .layout{
   display:grid;
   grid-template-columns:220px minmax(0,1fr);
   min-height:80vh;
 }
 nav{
-  border-right:1px solid #252525;
-  padding:25px 15px;
+  padding:16px;
+  border-right:1px solid #333;
 }
 nav button{
   display:block;
   width:100%;
   text-align:left;
-  background:transparent;
+  background:none;
   color:#aaa;
-  margin-bottom:8px;
+  border:0;
+  margin-bottom:6px;
 }
 nav button.active{
-  background:#fff;
-  color:#000;
+  background:white;
+  color:black;
 }
 main{
-  padding:30px;
+  padding:28px;
   min-width:0;
 }
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:16px;
-  margin:25px 0;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  margin:20px 0;
 }
 .card{
   background:#111;
-  border:1px solid #282828;
-  border-radius:16px;
-  padding:24px;
+  border:1px solid #333;
+  border-radius:15px;
+  padding:20px;
 }
 .number{
-  font-size:40px;
+  font-size:34px;
   font-weight:700;
-  margin-top:12px;
+  margin-top:8px;
 }
-.actions{
+.table{
+  overflow:auto;
+  border:1px solid #333;
+  border-radius:12px;
+  margin-top:20px;
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+}
+td,th{
+  padding:13px;
+  border-bottom:1px solid #333;
+  text-align:left;
+  min-width:100px;
+  max-width:350px;
+  overflow-wrap:anywhere;
+  vertical-align:top;
+}
+th{
+  background:#171717;
+  color:#aaa;
+}
+td button{
+  margin:3px;
+  font-size:12px;
+}
+.tools{
   display:flex;
-  flex-wrap:wrap;
   gap:10px;
-  margin:20px 0;
+  flex-wrap:wrap;
 }
 .chart{
-  height:220px;
+  height:180px;
   display:flex;
   align-items:flex-end;
-  gap:5px;
-  border-bottom:1px solid #333;
-  margin-top:25px;
+  gap:4px;
+  border-bottom:1px solid #444;
 }
 .bar{
   flex:1;
-  min-width:0;
   background:white;
-  border-radius:4px 4px 0 0;
+  min-width:0;
 }
-.chart-labels{
-  display:flex;
-  justify-content:space-between;
-  margin-top:12px;
-}
-.table-wrap{
-  overflow-x:auto;
-  margin-top:20px;
-  border:1px solid #282828;
-  border-radius:14px;
-}
-table{
-  width:100%;
-  border-collapse:collapse;
-  text-align:left;
-  font-size:14px;
-}
-th,td{
-  padding:17px;
-  border-bottom:1px solid #252525;
-  white-space:nowrap;
-}
-th{
-  color:#999;
+.notice{white-space:pre-wrap}
+dialog{
   background:#151515;
+  color:white;
+  border:1px solid #555;
+  border-radius:16px;
+  width:min(440px,90vw);
 }
-tr:hover td{background:#111}
-.status{
-  display:inline-block;
-  padding:6px 10px;
-  border:1px solid #444;
-  border-radius:20px;
-  font-size:12px;
-}
-.message{
-  font-size:14px;
-  color:#aaa;
-  line-height:1.5;
-}
-footer{
-  padding:25px;
-  text-align:center;
-  color:#777;
-  font-size:12px;
-}
+dialog::backdrop{background:#000b}
+
 @media(max-width:700px){
   .layout{grid-template-columns:1fr}
   nav{
     display:flex;
+    overflow:auto;
     border-right:0;
-    border-bottom:1px solid #252525;
-    gap:8px;
-    padding:12px;
   }
-  nav button{text-align:center;margin:0}
-  main{padding:18px}
-  .login{margin:40px 20px}
+  nav button{
+    width:auto;
+    white-space:nowrap;
+  }
+  main{padding:16px}
+  .login{margin:30px 15px}
 }
 </style>
 </head>
@@ -186,187 +173,85 @@ footer{
 
 <header>
   <div>
-    <div class="logo">VYVA.</div>
-    <small>ADMINISTRATION 2.0</small>
+    <strong class="logo">VYVA.</strong><br>
+    <small>ADMINISTRATION 3.0</small>
   </div>
   <button id="logout" hidden>Sair</button>
 </header>
 
 <section id="login" class="login">
   <h2>Acesso administrativo</h2>
-  <p class="message">
-    Entre com sua conta autorizada.
-  </p>
 
   <form id="loginForm">
     <input id="email" type="email"
       placeholder="E-mail"
-      autocomplete="email" required>
+      required autocomplete="email">
 
     <input id="password" type="password"
       placeholder="Senha"
-      autocomplete="current-password" required>
+      required autocomplete="current-password">
 
-    <button id="loginButton" type="submit">
-      Entrar
-    </button>
+    <button>Entrar</button>
   </form>
 
-  <p id="loginMessage" class="message"
-    role="status"></p>
+  <p id="loginMsg" role="status"></p>
 </section>
 
 <div id="admin" class="layout" hidden>
 
-  <nav>
-    <button id="navOverview" class="active">
-      Visão geral
-    </button>
-    <button id="navUsers">
-      Usuários
-    </button>
-  </nav>
+  <nav id="nav"></nav>
 
   <main>
+    <h1 id="heading"></h1>
+    <p id="description"></p>
 
-    <section id="overview">
-      <small>VISÃO GERAL</small>
-      <h1>Painel administrativo</h1>
-      <p class="muted">
-        Acompanhe o crescimento do VYVA.
-      </p>
-
-      <div class="actions">
-        <button id="refresh">Atualizar dados</button>
-        <button id="export">Exportar relatório</button>
-      </div>
-
-      <div class="grid">
-
-        <div class="card">
-          <small>Usuários cadastrados</small>
-          <div class="number" id="users">—</div>
-        </div>
-
-        <div class="card">
-          <small>Novos usuários — 7 dias</small>
-          <div class="number" id="new7">—</div>
-        </div>
-
-        <div class="card">
-          <small>Usuários com login nas últimas 24h</small>
-          <div class="number" id="login24">—</div>
-        </div>
-
-        <div class="card">
-          <small>Publicações</small>
-          <div class="number" id="posts">—</div>
-        </div>
-
-        <div class="card">
-          <small>Experiências criadas</small>
-          <div class="number" id="experiences">—</div>
-        </div>
-
-        <div class="card">
-          <small>Experiências concluídas</small>
-          <div class="number" id="done">—</div>
-        </div>
-
-      </div>
-
-      <div class="card">
-        <h2>Crescimento do VYVA</h2>
-        <small>Novos cadastros nos últimos 30 dias</small>
-
-        <div id="chart" class="chart"></div>
-
-        <div class="chart-labels">
-          <small>Início do período</small>
-          <small>Hoje</small>
-        </div>
-      </div>
-
-      <p id="updated" class="message"
-        role="status"></p>
-    </section>
-
-    <section id="usersPage" hidden>
-
-      <small>GERENCIAMENTO</small>
-      <h1>Usuários</h1>
-
-      <p class="muted">
-        Consulte as contas cadastradas no VYVA.
-      </p>
-
-      <div class="grid">
-
-        <div class="card">
-          <small>Total de contas</small>
-          <div class="number" id="totalUsers">—</div>
-        </div>
-
-        <div class="card">
-          <small>E-mails confirmados</small>
-          <div class="number" id="confirmedUsers">—</div>
-        </div>
-
-        <div class="card">
-          <small>Aguardando confirmação</small>
-          <div class="number" id="pendingUsers">—</div>
-        </div>
-
-        <div class="card">
-          <small>Contas suspensas</small>
-          <div class="number" id="bannedUsers">—</div>
-        </div>
-
-      </div>
-
+    <div class="tools">
+      <button id="refresh">Atualizar</button>
+      <button id="export">Exportar indicadores</button>
       <input id="search"
-        placeholder="Pesquisar nome, @ ou e-mail..."
-        autocomplete="off">
+        placeholder="Pesquisar nesta seção" hidden>
+    </div>
 
-      <div class="actions">
-        <button id="refreshUsers">
-          Atualizar usuários
-        </button>
-      </div>
+    <p id="msg" role="status" class="notice"></p>
 
-      <p id="usersMessage" class="message"
-        role="status"></p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Usuário</th>
-              <th>E-mail</th>
-              <th>Cadastro</th>
-              <th>Último login</th>
-              <th>Confirmação</th>
-              <th>Situação</th>
-            </tr>
-          </thead>
-          <tbody id="usersTable"></tbody>
-        </table>
-      </div>
-
-    </section>
-
+    <div id="content"></div>
   </main>
+
 </div>
 
-<footer>
-  VYVA © — Menos vontade guardada.
-  Mais vida acontecendo.
-</footer>
+<dialog id="modal">
+  <form id="actionForm">
+
+    <h2 id="actionTitle"></h2>
+
+    <label id="reasonLabel">
+      Motivo / observações
+      <textarea id="reason"
+        maxlength="1000" rows="3"></textarea>
+    </label>
+
+    <label id="daysLabel">
+      Prazo em dias
+      <input id="days" type="number"
+        min="1" max="36500" value="7">
+    </label>
+
+    <p id="actionMsg" role="status"></p>
+
+    <button id="confirmAction">Confirmar</button>
+
+    <button type="button" id="cancelAction">
+      Cancelar
+    </button>
+
+  </form>
+</dialog>
 
 <script>
 
-const sb = window.supabase.createClient(
+const $ = id => document.getElementById(id);
+
+const sb = supabase.createClient(
   'https://thgyquycrxcxlgsrbbgs.supabase.co',
   'sb_publishable_b7JAHOLVNQ4gbq_icBoM7A__wI0xxSx',
   {
@@ -377,409 +262,791 @@ const sb = window.supabase.createClient(
   }
 );
 
-const $ = id => document.getElementById(id);
+const sections = {
+  overview:'Visão geral',
+  users:'Usuários',
+  posts:'Publicações',
+  reports:'Denúncias',
+  announcements:'Comunicados',
+  experiences:'Experiências',
+  statistics:'Estatísticas',
+  feedbacks:'Feedbacks',
+  history:'Histórico'
+};
 
-const fields = [
-  'users','new7','login24',
-  'posts','experiences','done'
-];
+const labels = {
+  users:'Usuários cadastrados',
+  new7:'Novos em 7 dias',
+  login24:'Usuários com login em 24h',
+  posts:'Publicações',
+  experiences:'Experiências criadas',
+  done:'Experiências concluídas',
+  confirmed:'E-mails confirmados',
+  login7:'Usuários com login em 7 dias',
+  login30:'Usuários com login em 30 dias',
+  likes:'Curtidas',
+  comments:'Comentários',
+  reposts:'Republicações',
+  follows:'Conexões',
+  stories:'Instantes armazenados',
+  experience_likes:'Curtidas em experiências',
+  experiences_done:'Experiências concluídas'
+};
 
+let page = 'overview';
+let rows = [];
 let metrics = null;
-let userList = [];
-let version = 0;
-let usersRequest = 0;
-let metricsRequest = 0;
+let epoch = 0;
+let request = 0;
+let pending = null;
 
-function showLogin(message=''){
-  version++;
+function el(tag,value,cls){
+  const n = document.createElement(tag);
+
+  if(value !== undefined){
+    n.textContent = value;
+  }
+
+  if(cls) n.className = cls;
+
+  return n;
+}
+
+function button(label,fn){
+  const b = el('button',label);
+  b.type = 'button';
+  b.onclick = fn;
+  return b;
+}
+
+function date(v){
+  return v
+    ? new Date(v).toLocaleString('pt-BR')
+    : '—';
+}
+
+function banned(u){
+  return u.banned_until &&
+    new Date(u.banned_until) > new Date();
+}
+
+function clear(message=''){
+  epoch++;
+  request++;
+
+  rows = [];
   metrics = null;
-  userList = [];
+  pending = null;
 
+  $('content').replaceChildren();
+  $('search').value = '';
   $('admin').hidden = true;
   $('logout').hidden = true;
   $('login').hidden = false;
-  $('loginMessage').textContent = message;
+  $('loginMsg').textContent = message;
 
-  $('usersTable').replaceChildren();
-  $('chart').replaceChildren();
-  $('search').value = '';
-  $('usersMessage').textContent = '';
-  $('updated').textContent = '';
-
-  fields.forEach(key=>{
-    $(key).textContent = '—';
-  });
-
-  [
-    'totalUsers','confirmedUsers',
-    'pendingUsers','bannedUsers'
-  ].forEach(key=>{
-    $(key).textContent = '—';
-  });
-}
-
-async function denyAccess(){
-  showLogin('Acesso administrativo negado.');
-  await sb.auth.signOut();
-}
-
-function navigate(page){
-  const overview = page === 'overview';
-
-  $('overview').hidden = !overview;
-  $('usersPage').hidden = overview;
-
-  $('navOverview').classList.toggle(
-    'active',overview
-  );
-
-  $('navUsers').classList.toggle(
-    'active',!overview
-  );
-
-  if(!overview) loadUsers();
-}
-
-async function loadMetrics(){
-  const current = version;
-  const request = ++metricsRequest;
-
-  try{
-    const {data,error} =
-      await sb.rpc('vyva_admin_metrics');
-
-    if(current !== version ||
-       request !== metricsRequest) return false;
-
-    if(error){
-      if(error.code === '42501'){
-        await denyAccess();
-      }else{
-        $('updated').textContent =
-          'Não foi possível carregar os indicadores.';
-      }
-      return false;
-    }
-
-    if(!data) return false;
-
-    metrics = data;
-
-    fields.forEach(key=>{
-      $(key).textContent =
-        Number(data[key] || 0)
-          .toLocaleString('pt-BR');
-    });
-
-    const growth = Array.isArray(data.growth)
-      ? data.growth : [];
-
-    const max = Math.max(
-      1,...growth.map(item=>Number(item.count)||0)
-    );
-
-    $('chart').replaceChildren();
-
-    growth.forEach(item=>{
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-
-      bar.style.height =
-        ((Number(item.count)||0)/max*100)+'%';
-
-      bar.title =
-        item.day+': '+item.count+' cadastros';
-
-      $('chart').appendChild(bar);
-    });
-
-    $('updated').textContent =
-      'Última atualização: '+
-      new Date().toLocaleString('pt-BR');
-
-    return true;
-
-  }catch{
-    if(current === version){
-      $('updated').textContent =
-        'Falha de conexão.';
-    }
-    return false;
+  if($('modal').open){
+    $('modal').close();
   }
 }
 
-async function initialize(){
-  const current = ++version;
+async function rpc(name,args={}){
+  const {data,error} = await sb.rpc(name,args);
+
+  if(error) throw error;
+
+  return data;
+}
+
+async function fail(e){
+  if(e.code === '42501'){
+    clear('Acesso administrativo negado.');
+
+    await sb.auth.signOut({
+      scope:'local'
+    });
+  }else{
+    $('msg').textContent =
+      e.message || 'Falha de conexão.';
+  }
+}
+
+async function init(){
+  const token = ++epoch;
 
   try{
-    const {data,error} =
-      await sb.auth.getSession();
+    const {data} = await sb.auth.getSession();
 
-    if(current !== version) return;
+    if(token !== epoch) return;
 
-    if(error || !data.session){
-      showLogin();
+    if(!data.session){
+      clear();
       return;
     }
 
-    const allowed = await loadMetrics();
+    const m = await rpc('vyva_admin_metrics');
 
-    if(current !== version) return;
+    if(token !== epoch) return;
 
-    if(!allowed){
-      showLogin(
-        'Não foi possível validar o acesso.'
-      );
-      return;
-    }
+    metrics = m;
 
     $('login').hidden = true;
     $('admin').hidden = false;
     $('logout').hidden = false;
 
-    navigate('overview');
+    await navigate('overview');
 
-  }catch{
-    if(current === version){
-      showLogin('Falha de conexão.');
+  }catch(e){
+    if(token === epoch){
+
+      clear(
+        e.code === '42501'
+          ? 'Acesso administrativo negado.'
+          : 'Não foi possível validar o acesso.'
+      );
+
+      if(e.code === '42501'){
+        await sb.auth.signOut({
+          scope:'local'
+        });
+      }
     }
   }
 }
 
-function formatDate(value){
-  if(!value) return 'Nunca';
+$('loginForm').onsubmit = async e=>{
+  e.preventDefault();
 
-  const date = new Date(value);
-
-  if(Number.isNaN(date.getTime())) return '—';
-
-  return date.toLocaleString('pt-BR');
-}
-
-function isBanned(user){
-  return Boolean(
-    user.banned_until &&
-    new Date(user.banned_until).getTime() >
-    Date.now()
-  );
-}
-
-function renderUsers(){
-  const term = $('search').value
-    .trim().toLowerCase();
-
-  const filtered = userList.filter(user=>
-    [
-      user.name,
-      user.username,
-      '@'+(user.username||''),
-      user.email
-    ].some(value=>
-      String(value||'')
-        .toLowerCase().includes(term)
-    )
-  );
-
-  $('usersTable').replaceChildren();
-
-  filtered.forEach(user=>{
-    const row = document.createElement('tr');
-
-    const values = [
-      user.name || 'Sem nome',
-      user.username ? '@'+user.username : '—',
-      user.email || '—',
-      formatDate(user.created_at),
-      formatDate(user.last_login),
-      user.confirmed ? 'Confirmado' : 'Pendente',
-      isBanned(user) ? 'Suspensa' : 'Não suspensa'
-    ];
-
-    values.forEach((value,index)=>{
-      const cell = document.createElement('td');
-
-      if(index>=5){
-        const status =
-          document.createElement('span');
-
-        status.className = 'status';
-        status.textContent = value;
-        cell.appendChild(status);
-      }else{
-        cell.textContent = value;
-      }
-
-      row.appendChild(cell);
-    });
-
-    $('usersTable').appendChild(row);
-  });
-
-  $('usersMessage').textContent =
-    filtered.length+' de '+userList.length+
-    ' usuários encontrados.';
-}
-
-async function loadUsers(){
-  const current = version;
-  const request = ++usersRequest;
-
-  $('usersMessage').textContent =
-    'Carregando usuários...';
-
-  $('refreshUsers').disabled = true;
+  const b = e.submitter;
+  b.disabled = true;
 
   try{
-    const {data,error} =
-      await sb.rpc('vyva_admin_users');
-
-    if(current !== version ||
-       request !== usersRequest) return;
-
-    if(error){
-      userList = [];
-      $('usersTable').replaceChildren();
-
-      [
-        'totalUsers','confirmedUsers',
-        'pendingUsers','bannedUsers'
-      ].forEach(key=>{
-        $(key).textContent = '—';
+    const {error} =
+      await sb.auth.signInWithPassword({
+        email:$('email').value.trim(),
+        password:$('password').value
       });
 
-      if(error.code === '42501'){
-        await denyAccess();
-      }else{
-        $('usersMessage').textContent =
-          'Erro ao carregar usuários: '+error.message;
-      }
+    $('password').value = '';
 
-      return;
-    }
+    if(error) throw error;
 
-    userList = Array.isArray(data) ? data : [];
+    await init();
 
-    $('totalUsers').textContent =
-      userList.length;
-
-    $('confirmedUsers').textContent =
-      userList.filter(u=>u.confirmed).length;
-
-    $('pendingUsers').textContent =
-      userList.filter(u=>!u.confirmed).length;
-
-    $('bannedUsers').textContent =
-      userList.filter(isBanned).length;
-
-    renderUsers();
-
-  }catch{
-    if(current === version &&
-       request === usersRequest){
-      $('usersMessage').textContent =
-        'Falha de conexão.';
-    }
+  }catch(e){
+    $('loginMsg').textContent =
+      e.message || 'Falha de login';
   }finally{
-    if(request === usersRequest){
-      $('refreshUsers').disabled = false;
-    }
-  }
-}
-
-$('loginForm').addEventListener(
-  'submit',async event=>{
-    event.preventDefault();
-
-    $('loginButton').disabled = true;
-    $('loginMessage').textContent =
-      'Verificando acesso...';
-
-    try{
-      const {error} =
-        await sb.auth.signInWithPassword({
-          email:$('email').value.trim(),
-          password:$('password').value
-        });
-
-      $('password').value = '';
-
-      if(error){
-        showLogin('E-mail ou senha inválidos.');
-        return;
-      }
-
-      await initialize();
-
-    }catch{
-      showLogin('Falha de conexão.');
-    }finally{
-      $('loginButton').disabled = false;
-    }
-  }
-);
-
-$('logout').onclick = async()=>{
-  showLogin();
-
-  const {error} = await sb.auth.signOut();
-
-  if(error){
-    $('loginMessage').textContent =
-      'Não foi possível encerrar a sessão.';
+    b.disabled = false;
   }
 };
 
-$('navOverview').onclick =
-  ()=>navigate('overview');
+$('logout').onclick = async()=>{
+  clear();
 
-$('navUsers').onclick =
-  ()=>navigate('users');
-
-$('refresh').onclick = loadMetrics;
-$('refreshUsers').onclick = loadUsers;
-$('search').oninput = renderUsers;
-
-$('export').onclick = ()=>{
-  if(!metrics) return;
-
-  const rows = [
-    ['Indicador','Total'],
-    ['Usuários',metrics.users],
-    ['Novos usuários em 7 dias',metrics.new7],
-    ['Usuários com login em 24h',metrics.login24],
-    ['Publicações',metrics.posts],
-    ['Experiências',metrics.experiences],
-    ['Experiências concluídas',metrics.done]
-  ];
-
-  const csv = '\uFEFF'+
-    rows.map(row=>row.join(';')).join('\n');
-
-  const blob = new Blob([csv],{
-    type:'text/csv;charset=utf-8;'
+  const {error} = await sb.auth.signOut({
+    scope:'local'
   });
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-
-  link.href = url;
-  link.download = 'VYVA-relatorio.csv';
-  link.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  if(error){
+    $('loginMsg').textContent =
+      'Falha ao sair. Tente novamente.';
+  }
 };
 
 sb.auth.onAuthStateChange(event=>{
-  if(event==='SIGNED_OUT'){
-    const message =
-      $('login').hidden
-        ? '' : $('loginMessage').textContent;
-
-    showLogin(message);
+  if(event === 'SIGNED_OUT'){
+    clear($('loginMsg').textContent);
   }
 });
 
-initialize();
+for(const [key,label] of Object.entries(sections)){
+  const b = button(label,()=>navigate(key));
+
+  b.dataset.page = key;
+
+  $('nav').append(b);
+}
+
+async function navigate(key){
+
+  page = key;
+
+  const r = ++request;
+  const t = epoch;
+
+  rows = [];
+
+  $('content').replaceChildren();
+
+  $('heading').textContent = sections[key];
+
+  $('description').textContent =
+    key === 'statistics'
+      ? 'Logins recentes não equivalem a retenção real.'
+    : key === 'announcements'
+      ? 'Comunicados gravados no banco; exibição no aplicativo depende de integração.'
+    : key === 'feedbacks'
+      ? 'A coleta de feedback depende da integração no aplicativo.'
+    : key === 'posts'
+      ? 'Moderação de publicações públicas; ocultação reversível.'
+    : key === 'experiences'
+      ? 'Experiências públicas e suas interações.'
+    : '';
+
+  $('search').hidden =
+    ['overview','statistics','announcements']
+      .includes(key);
+
+  $('search').value = '';
+
+  $('export').hidden =
+    !['overview','statistics'].includes(key);
+
+  $('msg').textContent = 'Carregando...';
+
+  for(const b of $('nav').children){
+    b.classList.toggle(
+      'active',
+      b.dataset.page === key
+    );
+  }
+
+  try{
+
+    const data = await (
+      key === 'overview'
+        ? rpc('vyva_admin_metrics')
+      : key === 'users'
+        ? rpc('vyva_admin_users')
+      : rpc('vyva_admin_data',{
+          p_section:key
+        })
+    );
+
+    if(r !== request || t !== epoch) return;
+
+    if(key === 'overview' ||
+       key === 'statistics'){
+
+      metrics = data;
+
+      renderMetrics(data,key);
+
+    }else{
+
+      rows = Array.isArray(data) ? data : [];
+
+      renderRows();
+    }
+
+    $('msg').textContent =
+      'Atualizado em '+
+      new Date().toLocaleTimeString('pt-BR');
+
+  }catch(e){
+    if(r === request && t === epoch){
+      await fail(e);
+    }
+  }
+}
+
+function renderMetrics(data,key){
+
+  const g = el('div',undefined,'grid');
+
+  for(const [k,v] of Object.entries(data)){
+
+    if(k === 'growth') continue;
+
+    const c = el('div',undefined,'card');
+
+    c.append(
+      el('small',labels[k] || k),
+      el(
+        'div',
+        Number(v).toLocaleString('pt-BR'),
+        'number'
+      )
+    );
+
+    g.append(c);
+  }
+
+  $('content').append(g);
+
+  if(key === 'overview'){
+
+    const c = el('div',undefined,'card');
+
+    const chart = el('div',undefined,'chart');
+
+    const growth = data.growth || [];
+
+    const max = Math.max(
+      1,
+      ...growth.map(x=>Number(x.count))
+    );
+
+    c.append(
+      el('h2','Novos cadastros — 30 dias')
+    );
+
+    for(const x of growth){
+
+      const b = el('div',undefined,'bar');
+
+      b.style.height =
+        (Number(x.count)/max*100)+'%';
+
+      b.title = x.day+': '+x.count;
+
+      chart.append(b);
+    }
+
+    c.append(chart);
+
+    $('content').append(c);
+  }
+}
+
+const columns = {
+
+  users:[
+    ['name','Nome'],
+    ['username','@'],
+    ['email','E-mail'],
+    ['created_at','Cadastro'],
+    ['last_login','Último login'],
+    ['confirmed','Confirmado'],
+    ['banned_until','Suspensão']
+  ],
+
+  posts:[
+    ['username','Autor'],
+    ['caption','Legenda'],
+    ['created_at','Data'],
+    ['likes','Curtidas'],
+    ['comments','Comentários'],
+    ['hidden','Ocultada'],
+    ['reason','Motivo']
+  ],
+
+  reports:[
+    ['reported_username','Denunciado'],
+    ['reason','Motivo'],
+    ['details','Detalhes'],
+    ['created_at','Data'],
+    ['status','Situação'],
+    ['notes','Observações']
+  ],
+
+  experiences:[
+    ['title','Título'],
+    ['username','Autor'],
+    ['status','Situação'],
+    ['likes','Curtidas'],
+    ['comments','Comentários'],
+    ['requests','Solicitações'],
+    ['created_at','Data']
+  ],
+
+  feedbacks:[
+    ['username','Usuário'],
+    ['category','Categoria'],
+    ['message','Mensagem'],
+    ['status','Situação'],
+    ['created_at','Data']
+  ],
+
+  announcements:[
+    ['title','Título'],
+    ['body','Mensagem'],
+    ['recipient_id','Destinatário'],
+    ['created_at','Data']
+  ],
+
+  history:[
+    ['action','Ação'],
+    ['admin_id','Administrador'],
+    ['target_id','Alvo'],
+    ['details','Detalhes'],
+    ['created_at','Data']
+  ]
+
+};
+
+function renderRows(){
+
+  const c = $('content');
+
+  c.replaceChildren();
+
+  if(page === 'announcements'){
+    announcementForm(c);
+  }
+
+  const term = $('search').value.toLowerCase();
+
+  const list = rows.filter(x=>
+    JSON.stringify(x)
+      .toLowerCase()
+      .includes(term)
+  );
+
+  c.append(
+    el(
+      'p',
+      list.length+' registros exibidos'+
+      (page === 'users'
+        ? ''
+        : ' (até 500 recentes)')
+    )
+  );
+
+  const wrap = el('div',undefined,'table');
+  const table = el('table');
+  const head = el('tr');
+
+  const cols = columns[page];
+
+  for(const [,label] of cols){
+    head.append(el('th',label));
+  }
+
+  head.append(el('th','Ações'));
+
+  const thead = el('thead');
+
+  thead.append(head);
+
+  table.append(thead);
+
+  const tbody = el('tbody');
+
+  for(const x of list){
+
+    const tr = el('tr');
+
+    for(const [k] of cols){
+
+      let v = x[k];
+
+      if(k === 'banned_until'){
+        v = banned(x)
+          ? date(v)
+          : 'Não suspensa';
+
+      }else if(
+        ['created_at','last_login'].includes(k)
+      ){
+        v = date(v);
+
+      }else if(typeof v === 'boolean'){
+        v = v ? 'Sim' : 'Não';
+
+      }else if(v && typeof v === 'object'){
+        v = JSON.stringify(v);
+
+      }else if(k === 'recipient_id' && !v){
+        v = 'Todos';
+      }
+
+      tr.append(el('td',v ?? '—'));
+    }
+
+    const a = el('td');
+
+    if(page === 'users'){
+
+      a.append(
+        button(
+          banned(x) ? 'Reativar' : 'Suspender',
+          ()=>openAction(
+            banned(x)
+              ? 'reactivate_user'
+              : 'suspend_user',
+            x
+          )
+        )
+      );
+    }
+
+    if(page === 'posts'){
+
+      a.append(
+        button(
+          x.hidden ? 'Restaurar' : 'Ocultar',
+          ()=>openAction(
+            x.hidden
+              ? 'restore_post'
+              : 'hide_post',
+            x
+          )
+        )
+      );
+    }
+
+    if(page === 'reports'){
+
+      a.append(
+        button(
+          'Resolver',
+          ()=>openAction('resolve_report',x)
+        ),
+
+        button(
+          'Arquivar',
+          ()=>openAction('archive_report',x)
+        )
+      );
+    }
+
+    if(page === 'feedbacks' &&
+       x.status !== 'resolved'){
+
+      a.append(
+        button(
+          'Resolver',
+          ()=>openAction('resolve_feedback',x)
+        )
+      );
+    }
+
+    tr.append(a);
+
+    tbody.append(tr);
+  }
+
+  table.append(tbody);
+
+  wrap.append(table);
+
+  c.append(wrap);
+}
+
+function openAction(action,x){
+
+  pending = {
+    p_action:action,
+    p_target:x.id
+  };
+
+  $('actionTitle').textContent = ({
+
+    suspend_user:'Suspender conta',
+    reactivate_user:'Reativar conta',
+    hide_post:'Ocultar publicação',
+    restore_post:'Restaurar publicação',
+    resolve_report:'Resolver denúncia',
+    archive_report:'Arquivar denúncia',
+    resolve_feedback:'Resolver feedback'
+
+  })[action];
+
+  $('reason').value = '';
+
+  $('reason').required =
+    ['suspend_user','hide_post']
+      .includes(action);
+
+  $('days').value = 7;
+
+  $('daysLabel').hidden =
+    action !== 'suspend_user';
+
+  $('actionMsg').textContent =
+    'Alvo: '+(x.username || x.name || x.id);
+
+  $('modal').showModal();
+}
+
+$('cancelAction').onclick = ()=>{
+
+  $('modal').close();
+
+  pending = null;
+};
+
+$('actionForm').onsubmit = async e=>{
+
+  e.preventDefault();
+
+  if(!pending) return;
+
+  const t = epoch;
+
+  const b = $('confirmAction');
+
+  b.disabled = true;
+
+  try{
+
+    await rpc('vyva_admin_action',{
+
+      ...pending,
+
+      p_reason:$('reason').value,
+
+      p_days:Number($('days').value)
+
+    });
+
+    if(t !== epoch) return;
+
+    $('modal').close();
+
+    pending = null;
+
+    await navigate(page);
+
+  }catch(e){
+
+    if(t === epoch){
+
+      if(e.code === '42501'){
+        await fail(e);
+      }else{
+        $('actionMsg').textContent =
+          e.message;
+      }
+    }
+
+  }finally{
+
+    b.disabled = false;
+  }
+};
+
+function announcementForm(c){
+
+  const f = el('form',undefined,'card');
+
+  const title = el('input');
+
+  const body = el('textarea');
+
+  const target = el('input');
+
+  const send = el(
+    'button',
+    'Registrar comunicado'
+  );
+
+  title.placeholder = 'Título';
+  title.required = true;
+  title.maxLength = 150;
+
+  body.placeholder = 'Mensagem';
+  body.required = true;
+  body.maxLength = 3000;
+
+  target.placeholder =
+    'UID do destinatário (vazio = todos)';
+
+  f.append(
+
+    el('h2','Novo comunicado'),
+
+    title,
+
+    body,
+
+    target,
+
+    send
+
+  );
+
+  f.onsubmit = async e=>{
+
+    e.preventDefault();
+
+    if(!confirm(
+      target.value.trim()
+        ? 'Registrar comunicado individual?'
+        : 'Registrar comunicado para todos os usuários?'
+    )) return;
+
+    const t = epoch;
+
+    send.disabled = true;
+
+    try{
+
+      await rpc('vyva_admin_action',{
+
+        p_action:'send_announcement',
+
+        p_target:target.value.trim() || null,
+
+        p_title:title.value,
+
+        p_body:body.value
+
+      });
+
+      if(t === epoch){
+        await navigate('announcements');
+      }
+
+    }catch(e){
+
+      if(t === epoch){
+        await fail(e);
+      }
+
+    }finally{
+
+      send.disabled = false;
+    }
+  };
+
+  c.append(f);
+}
+
+$('refresh').onclick =
+  ()=>navigate(page);
+
+$('search').oninput = renderRows;
+
+$('export').onclick = ()=>{
+
+  if(!metrics) return;
+
+  const csv = '\uFEFFIndicador;Total\n'+
+
+    Object.entries(metrics)
+
+      .filter(([k])=>k !== 'growth')
+
+      .map(([k,v])=>
+        (labels[k] || k)+';'+Number(v)
+      )
+
+      .join('\n');
+
+  const url = URL.createObjectURL(
+    new Blob([csv],{
+      type:'text/csv;charset=utf-8'
+    })
+  );
+
+  const a = el('a');
+
+  a.href = url;
+
+  a.download = 'VYVA-indicadores.csv';
+
+  a.click();
+
+  setTimeout(
+    ()=>URL.revokeObjectURL(url),
+    1000
+  );
+};
+
+init();
 
 </script>
 </body>
