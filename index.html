@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>VYVA 9.2 — Viva mais</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>VYVA 10.0 Beta — Viva mais</title>
 <!-- VYVA 7.0 | Estilos, aplicativo original e integração administrativa. --><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--bg:#fff;--fg:#0c0c0c;--muted:#777;--line:#e8e8e8;--card:#f5f5f5;--surface:#fff}body.dark{--bg:#090909;--fg:#f7f7f7;--muted:#a0a0a0;--line:#292929;--card:#191919;--surface:#101010;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--fg)}.app{max-width:520px;margin:auto;min-height:100dvh;background:var(--bg)}.top{position:sticky;top:0;z-index:5;background:var(--bg);height:64px;display:flex;align-items:center;justify-content:space-between;padding:8px 19px;border-bottom:1px solid var(--line)}.brand{font-size:26px;font-weight:900;letter-spacing:3px}.actions{display:flex;gap:17px;align-items:center}.ico{background:none;border:0;color:var(--fg);padding:4px;display:inline-flex;align-items:center;justify-content:center}.ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.main{padding-bottom:95px}.section{padding:19px}.heading{font-size:25px;letter-spacing:-.7px;font-weight:800;margin:0 0 6px}.sub{font-size:13px;color:var(--muted);line-height:1.5}.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:9px 6px calc(9px + env(safe-area-inset-bottom))}.navin{max-width:520px;display:flex;width:100%;justify-content:space-around}.nav button{border:0;background:transparent;color:var(--muted);min-width:55px;display:flex;align-items:center;flex-direction:column;gap:4px;font-size:10px}.nav button.active{color:var(--fg);font-weight:750}.nav svg{width:24px;height:24px}.nav .create-icon{background:var(--fg);color:var(--bg);border-radius:9px;padding:5px;width:30px;height:30px}.pill{border-radius:999px;border:1px solid var(--line);padding:9px 15px;background:var(--bg);color:var(--fg);font-size:12px;font-weight:650}.pill.selected{background:var(--fg);color:var(--bg)}.btn{background:var(--fg);color:var(--bg);border:0;border-radius:13px;padding:14px 18px;font-weight:700;width:100%;margin-top:10px}.btn.alt{background:var(--card);color:var(--fg)}.field{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--fg);margin:9px 0 16px;outline:0}.label{font-size:13px;font-weight:700}.panel{background:var(--card);border-radius:18px;padding:17px;margin:13px 0}.storyrow{display:flex;gap:15px;overflow:auto;padding:18px 17px;scrollbar-width:none;border-bottom:1px solid var(--line)}.story{text-align:center;flex:0 0 65px;font-size:11px;color:var(--fg)}.avatar{height:60px;width:60px;border-radius:50%;border:2px solid var(--fg);padding:3px;object-fit:cover}.story .avatar{display:block;margin-bottom:6px}.post{border-bottom:1px solid var(--line);padding-bottom:17px}.posthead{display:flex;align-items:center;gap:10px;padding:12px 17px}.posthead img{width:36px;height:36px;border-radius:50%;object-fit:cover}.posthead b{font-size:13px}.posthead small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.postimage{display:block;width:100%;aspect-ratio:1.15;object-fit:cover;background:var(--card)}.postbuttons{display:flex;justify-content:space-between;padding:12px 15px 5px}.postbuttons .left{display:flex;gap:17px}.posttext{padding:2px 17px;font-size:13px;line-height:1.5}.posttext strong{font-weight:750}.postmeta{color:var(--muted);font-size:11px;padding:5px 17px}.feature{position:relative;border-radius:20px;overflow:hidden;background:#171717;color:#fff;min-height:205px;display:flex;align-items:end;padding:22px}.feature:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0001),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000&q=85') center/cover}.feature>*{position:relative}.feature h3{font-size:23px;margin:0 0 8px}.feature p{font-size:12px;color:#ddd;line-height:1.5;margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:16px;overflow:hidden;background:var(--card);position:relative;aspect-ratio:1}.tile img{width:100%;height:100%;object-fit:cover}.tile span{position:absolute;bottom:0;left:0;right:0;padding:18px 10px 10px;background:linear-gradient(transparent,#000a);color:white;font-size:12px;font-weight:700}.quick{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:4px 0 12px}.listrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.listrow .thumb{width:56px;height:56px;object-fit:cover;border-radius:13px;background:var(--card)}.listrow .info{flex:1;min-width:0}.listrow b{font-size:13px}.listrow p{font-size:12px;color:var(--muted);margin:5px 0 0}.round{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:750}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;font-size:11px;color:var(--muted);padding:7px 0}.day{border:1px solid var(--line);background:var(--card);color:var(--fg);aspect-ratio:.83;border-radius:9px;position:relative;padding:4px;font-size:11px;text-align:left;overflow:hidden}.day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.day img+span{position:absolute;top:3px;left:3px;background:#000b;color:#fff;padding:2px 4px;border-radius:4px}.day.current{outline:2px solid var(--fg)}.bubble{max-width:88%;padding:13px 15px;border-radius:18px;font-size:13px;line-height:1.5;background:var(--card);margin:12px 0}.bubble.mine{margin-left:auto;background:var(--fg);color:var(--bg)}.aihero{display:flex;align-items:center;gap:13px;padding:15px 0 22px}.spark{width:54px;height:54px;border-radius:16px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:29px}.tabs{display:flex;gap:8px;overflow:auto;scrollbar-width:none;margin:18px 0}.mini{font-size:11px;color:var(--muted)}.profilehero{height:125px;background:linear-gradient(125deg,#161616,#626262,#1b1b1b);position:relative}.profileavatar{width:83px;height:83px;border:4px solid var(--bg);border-radius:50%;object-fit:cover;margin-top:-43px;position:relative}.stats{display:flex;justify-content:space-around;margin:19px 0}.stats div{text-align:center;font-size:12px}.stats strong{display:block;font-size:18px}.toast{position:fixed;z-index:30;bottom:95px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:30px;padding:12px 17px;font-size:12px;white-space:nowrap;max-width:95%;overflow:hidden;text-overflow:ellipsis}.welcome{padding:50px 23px 30px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}.welcome .logo{font-size:44px;font-weight:900;letter-spacing:5px}.welcome h1{font-size:37px;letter-spacing:-1.4px;line-height:1.08;margin:30px 0 12px}.welcome p{color:var(--muted);line-height:1.6}.sep{height:1px;background:var(--line);margin:20px 0}.mode{display:flex;gap:7px}.mode button{flex:1}.imgpreview{width:100%;max-height:250px;object-fit:cover;border-radius:13px}.notice{padding:12px;background:var(--card);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.5}input[type=file]{font-size:12px}.iconlabel{display:flex;gap:9px;align-items:center}.iconlabel svg{width:21px;height:21px}.chip{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 10px;font-size:11px;margin:3px}.blank{padding:26px 14px;text-align:center;color:var(--muted);font-size:13px}.photoicon{background:var(--card);display:grid;place-items:center;color:var(--muted);font-size:30px}.cover{height:160px;border-radius:16px;object-fit:cover;width:100%}
  .postbuttons button.liked svg{fill:var(--fg)!important;stroke:var(--fg)!important}.postbuttons button.liked{opacity:1!important}.savedicon svg{fill:var(--fg);stroke:var(--fg)}.chat-shell{height:calc(100dvh - 64px - 86px);display:flex;flex-direction:column;min-height:410px}.chat-title{display:flex;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid var(--line)}.chat-title .spark{width:36px;height:36px;font-size:20px;border-radius:50%}.chat-title>div:nth-child(2){flex:1}.chat-messages{flex:1;min-height:0;overflow-y:auto;padding:16px 18px}.chat-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.chat-empty h2{font-size:24px;letter-spacing:-.7px;margin:15px 0 5px}.chat-empty p{font-size:13px;color:var(--muted);line-height:1.6}.chat-suggestions{padding:5px 14px}.chat-compose{display:flex;align-items:end;gap:9px;margin:7px 12px 4px;border:1px solid var(--line);border-radius:24px;padding:8px 9px 8px 16px}.chat-compose textarea{resize:none;flex:1;border:0;outline:0;background:transparent;color:var(--fg);min-height:30px;max-height:100px;padding:7px 0}.chat-compose button{border:0;background:var(--fg);color:var(--bg);border-radius:50%;width:35px;height:35px;font-size:17px} 
@@ -189,7 +189,7 @@ async function loadCloud(){
   const uid=authUser.id;
   const results=await Promise.all([
     sb.from('posts').select('id,author_id,caption,image_path,music_title,visibility,created_at,extra_images,location_name,tagged_users,grid_rank').order('created_at',{ascending:false}).limit(100),
-    sb.from('experiences').select('id,creator_id,title,description,status,visibility,planned_for,created_at,cover_path,location_name,allow_requests').eq('creator_id',uid).order('created_at',{ascending:false}),
+    sb.from('experiences').select('id,creator_id,title,description,status,visibility,planned_for,created_at,cover_path,location_name,allow_requests,completed_at').eq('creator_id',uid).order('created_at',{ascending:false}),
     sb.from('post_likes').select('post_id,user_id'),
     sb.from('saved_posts').select('post_id').eq('user_id',uid),
     sb.from('comments').select('id,post_id,author_id,body,created_at').order('created_at',{ascending:true}).limit(500),
@@ -201,9 +201,10 @@ async function loadCloud(){
     sb.from('user_blocks').select('blocked_id').eq('blocker_id',uid),
     sb.from('user_mutes').select('muted_id').eq('muter_id',uid)
   ]);
+  if(authUser?.id!==uid)return;
   const labels=['posts','experiences','post_likes','saved_posts','comments','profiles','follows','instantes','publicExperiences','socialFollows','user_blocks','user_mutes'];
   results.forEach((r,i)=>{if(r.error)console.warn('Falha ao carregar '+labels[i],r.error)});
-  cloud.posts=(results[0].data||[]).filter(x=>!cloud.blocked.includes(x.author_id));
+  cloud.posts=(results[0].data||[]).filter(x=>!(results[10].data||[]).some(b=>b.blocked_id===x.author_id));
   cloud.experiences=results[1].data||[];
   cloud.likes={};(results[2].data||[]).forEach(x=>{(cloud.likes[x.post_id]??=[]).push(x.user_id)});
   cloud.saved={};(results[3].data||[]).forEach(x=>cloud.saved[x.post_id]=true);
@@ -513,9 +514,8 @@ function insertMention(username){const input=$('tags');if(!input)return;input.va
 const social={likes:[],comments:[],requests:[],messages:[],notifications:[],reposts:[],chatWith:null,openExperience:null};
 const oldLoadCloud=loadCloud;
 loadCloud=async function(){
- await oldLoadCloud();
- if(!authUser)return;
- const uid=authUser.id;
+ const uid=authUser?.id;await oldLoadCloud();
+ if(!uid||authUser?.id!==uid)return;
  const requests=[
   sb.from('experience_likes').select('experience_id,user_id'),
   sb.from('experience_comments').select('id,experience_id,author_id,body,created_at').order('created_at',{ascending:true}).limit(500),
@@ -525,6 +525,7 @@ loadCloud=async function(){
   sb.from('post_reposts').select('post_id,user_id,created_at').order('created_at',{ascending:false}).limit(200)
  ];
  const r=await Promise.all(requests);
+ if(authUser?.id!==uid)return;
  ['likes','comments','requests','messages','notifications','reposts'].forEach((key,i)=>{if(r[i].error)console.warn('VYVA '+key,r[i].error);social[key]=r[i].data||[]});
  if(page==='feed'||page==='messages'||page==='notifications'||page==='experience-social')render();
 };
@@ -653,8 +654,9 @@ function mindfulGate(){return `<div class="section" style="text-align:center;pad
 const mindfulFeed=feed;
 feed=function(){return mindfulOpen()?mindfulFeed():mindfulGate()};
 const mindfulLoad=loadCloud;
-loadCloud=async function(){await mindfulLoad();if(!authUser)return;
+loadCloud=async function(){const uid=authUser?.id;await mindfulLoad();if(!uid||authUser?.id!==uid)return;
  const [pref,likes]=await Promise.all([sb.from('vyva_mindful_settings').select('enabled').eq('user_id',authUser.id).maybeSingle(),sb.from('instante_likes').select('instante_id,user_id').limit(1000)]);
+ if(authUser?.id!==uid)return;
  if(!pref.error)mindful.enabled=!!pref.data?.enabled;
  if(!likes.error)mindful.storyLikes=likes.data||[];
  if(['feed','instante-view','profile','other-profile'].includes(page))render();
@@ -717,7 +719,7 @@ function dailyIdea(){const list=ideas.filter(x=>(ideaCategory==='Todas'||x[1]===
 function surpriseIdea(){const previous=dailyIdea();const list=ideas.filter(x=>(ideaCategory==='Todas'||x[1]===ideaCategory)&&x[2]<=ideaTime&&x[3]<=ideaBudget);if(list.length>1){ideaIndex=(list.indexOf(previous)+1)%list.length}else toast('Ajuste os filtros para descobrir mais ideias');render()}
 function livingHome(){const x=dailyIdea(),name=(state.name||'').split(' ')[0];return `<div class="section"><p class="mini">${esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</p><h1 class="heading" style="font-size:32px">${name?'Olá, '+esc(name)+'.<br>':''}O que você vai viver hoje?</h1><p class="sub">Menos vontade guardada. Mais vida acontecendo.</p><div class="panel" style="background:var(--fg);color:var(--bg);padding:24px"><small>EXPERIÊNCIA DO DIA</small>${x?`<h2 style="font-size:27px;line-height:1.15">${esc(x[0])}</h2><p>${esc(x[4])}</p><p style="font-size:13px">${x[2]} min · ${x[3]?'Até R$ '+x[3]:'Gratuito'}</p><button class="btn" style="background:var(--bg);color:var(--fg)" onclick="acceptIdea()" ${ideaBusy?'disabled':''}>Quero viver isso →</button>`:'<p>Nenhuma ideia com esses filtros. Experimente aumentar o tempo ou orçamento.</p>'}</div><button class="btn alt" onclick="surpriseIdea()">✦ Surpreenda-me</button><details style="margin:18px 0"><summary>Personalizar experiências</summary><label class="label">Interesse</label><select class="field" onchange="ideaCategory=this.value;ideaIndex=null;render()">${['Todas',...new Set(ideas.map(x=>x[1]))].map(v=>`<option ${v===ideaCategory?'selected':''}>${v}</option>`).join('')}</select><label class="label">Tempo disponível</label><select class="field" onchange="ideaTime=Number(this.value);ideaIndex=null;render()">${[15,30,45,60].map(v=>`<option value="${v}" ${v===ideaTime?'selected':''}>${v} minutos</option>`).join('')}</select><label class="label">Orçamento estimado</label><select class="field" onchange="ideaBudget=Number(this.value);ideaIndex=null;render()">${[0,15,20,50].map(v=>`<option value="${v}" ${v===ideaBudget?'selected':''}>R$ ${v}</option>`).join('')}</select></details><div class="grid2"><button class="btn alt" onclick="go('life')">Minha vida</button><button class="btn alt" onclick="go('retrospective')">Retrospectiva</button><button class="btn alt" onclick="go('community')">Feed dos amigos</button><button class="btn alt" onclick="go('ai')">Conversar com IA</button></div><button class="btn alt" onclick="window.open('https://www.google.com/maps/search/parques+e+atividades/','_blank','noopener,noreferrer')">Descobrir lugares no mapa</button><p class="mini">Ideias do catálogo VYVA, filtradas pelas suas escolhas. Valores aproximados.</p></div>`}
 async function acceptIdea(){const x=dailyIdea();if(!x||!authUser||ideaBusy)return;ideaBusy=true;try{const {error}=await sb.from('experiences').insert({creator_id:authUser.id,title:x[0],description:x[4],status:'want',visibility:'private'});if(error)throw error;tab='Quero viver';go('life');await loadCloud();toast('Experiência adicionada!')}catch(e){cloudError(e)}finally{ideaBusy=false}}
-let retroPeriod="month";function retrospective(){const now=new Date(),start=retroPeriod==="year"?new Date(now.getFullYear(),0,1):retroPeriod==="week"?new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)):new Date(now.getFullYear(),now.getMonth(),1),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);const completed=cloud.experiences.filter(x=>x.status==='done'&&new Date(x.created_at)>=start&&new Date(x.created_at)<end);return `<div class="section"><button class="setting-back" onclick="go('feed')">← Voltar</button><h1 class="heading">Sua retrospectiva</h1><select class="field" onchange="retroPeriod=this.value;render()">${[["week","Semana"],["month","Mês"],["year","Ano"]].map(([v,l])=>`<option value="${v}" ${retroPeriod===v?"selected":""}>${l}</option>`).join('')}</select><p class="sub">${esc(now.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</p><div class="panel"><h1 style="font-size:48px;margin:0">${completed.length}</h1><p>Experiências criadas no período e já realizadas</p></div>${completed.map(x=>`<div class="listrow">${icon('check')}<div class="info"><b>${esc(x.title)}</b></div></div>`).join('')||'<p class="sub">Sua próxima memória começa hoje.</p>'}<button class="btn" onclick="go('feed')">Descobrir experiências</button></div>`}
+let retroPeriod="month";function retrospective(){const now=new Date(),start=retroPeriod==="year"?new Date(now.getFullYear(),0,1):retroPeriod==="week"?new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)):new Date(now.getFullYear(),now.getMonth(),1),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);const completed=cloud.experiences.filter(x=>x.status==='done'&&x.completed_at&&new Date(x.completed_at)>=start&&new Date(x.completed_at)<end);return `<div class="section"><button class="setting-back" onclick="go('feed')">← Voltar</button><h1 class="heading">Sua retrospectiva</h1><select class="field" onchange="retroPeriod=this.value;render()">${[["week","Semana"],["month","Mês"],["year","Ano"]].map(([v,l])=>`<option value="${v}" ${retroPeriod===v?"selected":""}>${l}</option>`).join('')}</select><p class="sub">${esc(now.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</p><div class="panel"><h1 style="font-size:48px;margin:0">${completed.length}</h1><p>Experiências concluídas no período (com data registrada)</p></div>${completed.map(x=>`<div class="listrow">${icon('check')}<div class="info"><b>${esc(x.title)}</b></div></div>`).join('')||'<p class="sub">Sua próxima memória começa hoje.</p>'}<button class="btn" onclick="go('feed')">Descobrir experiências</button></div>`}
 const communityFeed=feed;
 feed=livingHome;
 const launchRender=render;
@@ -791,11 +793,11 @@ const v6render=render;render=function(){v6render();if(page==='v6-dashboard')$('m
 let liveChannel=null,liveTimer=null,liveUid=null;
 function stopLive(){clearTimeout(liveTimer);if(liveChannel)sb.removeChannel(liveChannel);liveChannel=null;liveUid=null;}
 function startLive(){if(!authUser||liveUid===authUser.id)return;stopLive();const uid=authUser.id;liveUid=uid;const refresh=()=>{clearTimeout(liveTimer);liveTimer=setTimeout(async()=>{if(authUser?.id!==uid)return;const input=document.querySelector('form.comment-form input[name=body]');const draft=input?.value;await loadCloud();const next=document.querySelector('form.comment-form input[name=body]');if(next&&draft)next.value=draft;},350)};liveChannel=sb.channel('vyva-live-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_messages',filter:'recipient_id=eq.'+uid},refresh).on('postgres_changes',{event:'INSERT',schema:'public',table:'vyva_notifications',filter:'recipient_id=eq.'+uid},refresh).subscribe();}
-const accept61=cloudAcceptUser;cloudAcceptUser=async function(user){await accept61(user);startLive()};
+const accept61=cloudAcceptUser;cloudAcceptUser=async function(user){await accept61(user);if(authUser?.id===user.id)startLive()};
 if(sb)sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')stopLive();if(event==='PASSWORD_RECOVERY')setTimeout(showRecovery61,0)});
 function showRecovery61(){if(document.getElementById('recovery61'))return;const d=document.createElement('dialog');d.id='recovery61';d.innerHTML='<form><h2>Nova senha</h2><input class="field" type="password" name="password" minlength="8" required autocomplete="new-password" placeholder="Nova senha (8 caracteres ou mais)"><button class="btn">Salvar senha</button><p role="status"></p></form>';document.body.append(d);d.showModal();d.oncancel=e=>e.preventDefault();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;try{const {error}=await sb.auth.updateUser({password:f.elements.password.value});if(error)throw error;d.close();d.remove();toast('Senha atualizada')}catch(err){f.querySelector('p').textContent=err.message}finally{b.disabled=false}}}
 
-initAuth();
+// Inicialização no final da versão 10.
 </script>
 
 <script>
@@ -978,7 +980,7 @@ function v76Start(kind='post'){
 </script>
 <style>.v80form{padding-bottom:100px}.v80cover{display:block;padding:20px;border:1px dashed #888;border-radius:14px;text-align:center}.v80cover input{display:block;margin:12px auto;max-width:100%}.v80cover img,.v80cardcover{width:100%;max-height:320px;object-fit:cover;border-radius:12px}.v80stages{display:flex;gap:5px}.v80stages button{flex:1;font-size:12px}.v80stages .active{outline:2px solid currentColor}.v80friends label{display:block;padding:8px}.v80form select,.v80form input[type=datetime-local]{min-height:44px}</style><script>const v80Create=create;
 let v80Stage='want',v80Cover=null,v80Busy=false;
-create=function(){if(createType!=='experiencia')return v80Create().replace(/<button type="button" class="btn alt" onclick="searchMusic51\('([^']+)'\)">Pesquisar músicas<\/button>/g,(_,id)=>`<button class="btn alt" onclick="v80Music('${id}')">Escolher música do catálogo</button>`).replace(/placeholder="(?:Cole o link do Spotify ou YouTube|Link do Spotify, YouTube ou nome da música)"/g,'readonly placeholder="Nenhuma música selecionada"').replace('Música da publicação (referência)','Música da publicação').replace('Pesquise uma música ou cole um link de um serviço musical.','Escolha uma faixa autorizada do catálogo.');v80Stage='want';v80Cover=null;return `<div class="section v80form"><button class="setting-back" onclick="go('feed')">‹ Voltar</button><h1>Nova experiência</h1><label class="v80cover">Adicionar foto de capa<input type="file" accept="image/jpeg,image/png,image/webp" onchange="v80CoverPick(this)"><img id="v80coverpreview" hidden></label><label class="label">Qual é a etapa?</label><div class="v80stages">${Object.entries(statusFromDB).map(([k,v])=>`<button class="btn alt ${k==='want'?'active':''}" onclick="v80Stage='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===this))">${v}</button>`).join('')}</div><label class="label">Nome</label><input id="exptitle" class="field" maxlength="120" placeholder="O que você quer viver?"><label class="label">Descrição</label><textarea id="expdesc" class="field" rows="3" maxlength="2000"></textarea><label class="label">Data e horário (opcional)</label><input id="v80date" type="datetime-local" class="field"><label class="label">Local (opcional)</label><input id="v80location" class="field" maxlength="200"><label class="label">Visibilidade</label><select id="expprivacy" class="field"><option value="private">Privada</option><option value="public">Pública</option></select><label class="label"><input id="v80requests" type="checkbox" checked> Permitir pedidos de participação (pública)</label><label class="label">Convidar amigos</label><div class="v80friends">${[...new Set(cloud.follows?.filter(f=>f.follower_id===authUser?.id).map(f=>f.following_id)||[])].filter(id=>!cloud.blocked.includes(id)).map(id=>`<label><input type="checkbox" name="v80invite" value="${esc(id)}"> ${esc(profileName(id))}</label>`).join('')||'Nenhum amigo disponível nesta lista.'}</div><button class="btn" onclick="addExperience()">Criar experiência →</button></div>`};
+create=function(){if(createType!=='experiencia')return v80Create().replace(/<button type="button" class="btn alt" onclick="searchMusic51\('([^']+)'\)">Pesquisar músicas<\/button>/g,(_,id)=>`<button class="btn alt" onclick="v80Music('${id}')">Escolher música do catálogo</button>`).replace(/placeholder="(?:Cole o link do Spotify ou YouTube|Link do Spotify, YouTube ou nome da música)"/g,'readonly placeholder="Nenhuma música selecionada"').replace('Música da publicação (referência)','Música da publicação').replace('Pesquise uma música ou cole um link de um serviço musical.','Escolha uma faixa autorizada do catálogo.');v80Stage='want';v80Cover=null;return `<div class="section v80form"><button class="setting-back" onclick="go('feed')">‹ Voltar</button><h1>Nova experiência</h1><label class="v80cover">Adicionar foto de capa<input type="file" accept="image/jpeg,image/png,image/webp" onchange="v80CoverPick(this)"><img id="v80coverpreview" hidden></label><label class="label">Qual é a etapa?</label><div class="v80stages">${Object.entries(statusFromDB).map(([k,v])=>`<button class="btn alt ${k==='want'?'active':''}" onclick="v80Stage='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===this))">${v}</button>`).join('')}</div><label class="label">Nome</label><input id="exptitle" class="field" maxlength="120" placeholder="O que você quer viver?"><label class="label">Descrição</label><textarea id="expdesc" class="field" rows="3" maxlength="2000"></textarea><label class="label">Data e horário (opcional)</label><input id="v80date" type="datetime-local" class="field"><label class="label">Local (opcional)</label><input id="v80location" class="field" maxlength="200"><label class="label">Visibilidade</label><select id="expprivacy" class="field"><option value="private">Privada</option><option value="public">Pública</option></select><label class="label"><input id="v80requests" type="checkbox" checked> Permitir pedidos de participação (pública)</label><label class="label">Convidar amigos</label><div class="v80friends">${[...new Set(cloud.following||[])].filter(id=>!cloud.blocked.includes(id)).map(id=>`<label><input type="checkbox" name="v80invite" value="${esc(id)}"> ${esc(profileName(id))}</label>`).join('')||'Nenhum amigo disponível nesta lista.'}</div><button class="btn" onclick="addExperience()">Criar experiência →</button></div>`};
 function v80CoverPick(el){const f=el.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){el.value='';v80Cover=null;$('v80coverpreview').hidden=true;return toast('Escolha JPG, PNG ou WebP de até 5 MB')}v80Cover=f;const r=new FileReader();r.onload=()=>{if($('v80coverpreview')){$('v80coverpreview').src=r.result;$('v80coverpreview').hidden=false}};r.readAsDataURL(f)}
 addExperience=async function(){if(v80Busy||!authUser)return;const title=$('exptitle')?.value.trim();if(!title)return toast('Escreva o nome da experiência');const uid=authUser.id,description=$('expdesc').value.trim(),visibility=$('expprivacy').value,status=v80Stage,dt=$('v80date').value,location_name=$('v80location').value.trim(),allow_requests=$('v80requests').checked,ids=[...document.querySelectorAll('[name=v80invite]:checked')].map(x=>x.value);let path=null,saved=false;v80Busy=true;try{if(v80Cover){path=uid+'/'+crypto.randomUUID()+'.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[v80Cover.type]);const u=await sb.storage.from('vyva-experience-covers').upload(path,v80Cover);if(u.error)throw u.error}const id=crypto.randomUUID();const {error}=await sb.from('experiences').insert({id,creator_id:uid,title,description,visibility,status,planned_for:dt?new Date(dt).toISOString():null,location_name,allow_requests,cover_path:path});if(error)throw error;saved=true;let failed=false;if(ids.length){const r=await sb.from('experience_invites').insert(ids.map(invitee_id=>({experience_id:id,invitee_id,status:'pending'})));failed=!!r.error}await loadCloud();tab=statusFromDB[status];go('life');toast(failed?'Experiência criada; convites não enviados':'Experiência criada!')}catch(e){if(path&&!saved)await sb.storage.from('vyva-experience-covers').remove([path]);cloudError(e)}finally{v80Busy=false}};
 const v80Card=experienceCard;experienceCard=function(x){let h=v80Card(x);if(x.allow_requests===false)h=h.replace(/<button class="btn alt" onclick="requestExperience\('[^']+'\)">.*?<\/button>/,'<span class="mini">Participação fechada</span>');return h.replace('<div class="posttext"',`${x.cover_path?`<img class="v80cardcover" data-cover="${esc(x.cover_path)}" alt="Capa da experiência">`:''}${x.location_name?`<p class="mini" style="padding:0 18px">${esc(x.location_name)}</p>`:''}<div class="posttext"`)};
@@ -1010,7 +1012,7 @@ async function v82Fetch(id){const n=++v82Request;try{const [e,r]=await Promise.a
 function v82Select(tab){v82Tab=tab;render()}
 function v82Profile(id,base){if(v82Owner!==id){v82Owner=id;v82Tab='posts';v82Data=null;Promise.resolve().then(()=>v82Fetch(id))}const data=v82Data||v82Local(id);if(v82Tab==='reposts'&&!data.reposts.length)v82Tab='posts';v63ProfileTab='posts';otherProfileTab='posts';const d=document.createElement('div');d.innerHTML=base();const screen=d.querySelector('.profile-screen');if(!screen)return d.innerHTML;const old=screen.querySelector('.profile-tabline,.other-profile-tabs'),grid=screen.querySelector('.profile-grid');if(!old||!grid)return d.innerHTML;const tabs=document.createElement('div');tabs.className='v82tabs';for(const [key,label] of [['posts','Publicações'],['experiences','Experiências'],...(data.reposts.length?[['reposts','Republicados']]:[])]){const b=document.createElement('button');b.className='pill '+(v82Tab===key?'active':'');b.textContent=label;b.setAttribute('onclick',`v82Select('${key}')`);tabs.append(b)}old.replaceWith(tabs);for(const span of screen.querySelectorAll('.profile-numbers span'))if(span.textContent==='experiências'){const b=document.createElement('button');b.className='v77count';b.setAttribute('onclick',"v82Select('experiences')");b.innerHTML=`<strong>${data.experiences.length}</strong><span>experiências</span>`;span.parentElement.replaceWith(b)}if(v82Tab==='experiences'){const list=document.createElement('div');list.className='v82experiences';list.innerHTML=data.experiences.map(x=>`<button onclick="showExperienceSocial('${x.id}')"><b>${esc(x.title)}</b><small>${esc(statusFromDB[x.status]||'Quero viver')}</small>${x.location_name?`<small>${esc(x.location_name)}</small>`:''}</button>`).join('')||'<p class="profile-empty">Nenhuma experiência disponível.</p>';grid.replaceWith(list)}else if(v82Tab==='reposts'){grid.innerHTML=data.reposts.map(p=>`<button class="profile-tile profile-tile-button" onclick="openPost('${p.id}')">${p.image_path?`<img src="${esc(photoUrl(p.image_path))}" alt="Republicação">`:esc(p.caption||'Publicação')}</button>`).join('')}return d.innerHTML}
 profile=function(){return v82Profile(authUser?.id,v82Own)};otherProfile=function(){return v82Profile(selectedProfileId,v82Other)};openOtherProfile=function(id){v82Owner=null;return v82OpenOther(id)};
-const v82Load=loadCloud;loadCloud=async function(){await v82Load();v82Data=null;if(v82Owner&&authUser&&['profile','other-profile'].includes(page))await v82Fetch(v82Owner);else v82Owner=null};
+const v82Load=loadCloud;loadCloud=async function(){const uid=authUser?.id;await v82Load();if(!uid||authUser?.id!==uid)return;v82Data=null;if(v82Owner&&authUser&&['profile','other-profile'].includes(page))await v82Fetch(v82Owner);else v82Owner=null};
 </script>
 <style>
 .profile-screen .profile-numbers{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.profile-screen .profile-numbers>button,.profile-screen .profile-numbers>div{min-width:0;text-align:center}.v83tabs{display:flex;border-bottom:1px solid var(--line);margin:12px 0 2px;gap:0}.v83tabs button{flex:1;display:grid;place-items:center;background:none;border:0;border-bottom:2px solid transparent;color:inherit;opacity:.55;padding:12px;cursor:pointer}.v83tabs button.active{opacity:1;border-bottom-color:currentColor}.v83tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.profile-screen .profile-grid{gap:2px}.profile-screen .profile-actions button{min-width:0}.profile-screen .profile-bio p:empty{display:none}
@@ -1032,7 +1034,7 @@ function v87Final(d,c,blobs,b){const next=v87Top(d,c,'Nova publicação','Compar
 .v88switch{display:flex;gap:24px;justify-content:center;border-bottom:1px solid var(--line);padding:8px 12px}.v88switch button{border:0;background:none;color:inherit;padding:9px 3px;font:inherit;font-size:14px;opacity:.65}.v88switch button.active{opacity:1;font-weight:700;border-bottom:2px solid currentColor}.v88discover{padding:16px}.v88discover summary{cursor:pointer;padding:12px 0;font-weight:600}.v88discover .section{padding:12px 0}.v88discover .heading{font-size:24px!important}
 </style><script>
 const v88Discover=feed;let v88HomeTab='social';
-feed=function(){const tabs=`<div class="v88switch"><button class="${v88HomeTab==='social'?'active':''}" onclick="v88HomeTab='social';render()">Feed</button><button class="${v88HomeTab==='discover'?'active':''}" onclick="v88HomeTab='discover';render()">Descobrir</button></div>`;if(v88HomeTab==='discover')return tabs+'<div class="v88discover">'+v88Discover()+'</div>';const t=document.createElement('template');t.innerHTML=communityFeed();for(const b of t.content.querySelectorAll('button')){if(b.getAttribute('onclick')==="go('messages')"&&b.textContent.includes('Conversas'))b.closest('.section')?.remove()}return tabs+t.innerHTML};
+feed=function(){const tabs=`<div class="v88switch"><button class="${v88HomeTab==='social'?'active':''}" onclick="v88HomeTab='social';render()">Feed</button><button class="${v88HomeTab==='discover'?'active':''}" onclick="v88HomeTab='discover';render()">Descobrir</button></div>`;if(v88HomeTab==='social'&&!mindfulOpen())return tabs+mindfulGate();if(v88HomeTab==='discover')return tabs+'<div class="v88discover">'+v88Discover()+'</div>';const t=document.createElement('template');t.innerHTML=communityFeed();for(const b of t.content.querySelectorAll('button')){if(b.getAttribute('onclick')==="go('messages')"&&b.textContent.includes('Conversas'))b.closest('.section')?.remove()}return tabs+t.innerHTML};
 </script>
 <script>
 const v90Settings=settings;
@@ -1045,13 +1047,15 @@ async function v90Plans(){
  async function redirect(fn,body,host){
   const buttons=[...actions.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);feedback.textContent='Abrindo Stripe…';
   try{const {data,error}=await sb.functions.invoke(fn,{body});if(error)throw error;const url=new URL(data.url);if(url.protocol!=='https:'||url.hostname!==host)throw Error('URL inválida');location.assign(url.href);}
-  catch(e){feedback.textContent='Não foi possível abrir o Stripe. Confira sua assinatura e tente novamente.';buttons.forEach(b=>b.disabled=false);console.warn(e);}
+  catch(e){feedback.textContent=(await v100FunctionError(e)).error;buttons.forEach(b=>b.disabled=false);console.warn(e);}
  }
  try{
   const {data,error}=await sb.from('vyva_subscriptions').select('status,valid_until,plan,stripe_customer_id,cancel_at_period_end,cancel_at').eq('user_id',authUser.id).maybeSingle();if(error)throw error;
-  const managed=data&&['active','trialing','past_due'].includes(data.status);
+  const managed=data&&['active','trialing','past_due','incomplete','unpaid','paused'].includes(data.status);
+  const entitlement=await v100Refresh(true);
+  if(!content.isConnected)return;
   if(managed){
-   status.textContent=data.status==='active'?'Assinatura de teste: ativa':data.status==='trialing'?'Assinatura em período de teste':'Pagamento pendente';
+   status.textContent=entitlement?.plus?'Plus de teste: ativo':data.status==='trialing'?'Assinatura em período de teste':data.status==='active'?'Assinatura em verificação ou período encerrado':'Pagamento pendente';
    const plan=data.plan==='monthly'?'Mensal · R$ 4,90/mês':data.plan==='yearly'?'Anual · R$ 39,90/ano':'Plano não identificado';
    const h=document.createElement('h2');h.textContent=plan;details.append(h);
    const scheduled=Boolean(data.cancel_at_period_end||data.cancel_at);
@@ -1064,9 +1068,10 @@ async function v90Plans(){
     const note=document.createElement('p');note.textContent='A assinatura não será renovada automaticamente. Você pode desfazer o cancelamento pelo portal, se disponível.';details.append(note);
    }else if(formatted){const p=document.createElement('p');p.textContent='Fim do período atual: '+formatted;details.append(p);}
   }else{
-   status.textContent='Plano atual: gratuito';details.innerHTML='<p>Free: publicações, Instantes, experiências e mensagens.</p><p>Plus: benefícios planejados de IA, planejamento e retrospectivas.</p>';
+   status.textContent='Plano atual: gratuito';details.innerHTML='<p>Free: publicações, Instantes, experiências e mensagens.</p><p>Free: 5 solicitações de IA por dia. Plus: 50 por dia, planejamento personalizado e retrospectiva mensal com IA.</p>';
    for(const [plan,label] of [['monthly','Mensal · R$ 4,90/mês'],['yearly','Anual · R$ 39,90/ano · economize 32%']]){const b=document.createElement('button');b.className=plan==='monthly'?'btn':'btn alt';b.textContent=label;b.onclick=()=>redirect('vyva-checkout',{plan},'checkout.stripe.com');actions.append(b);}
   }
+  if(entitlement&&!entitlement.failed){const p=document.createElement('p');p.className='mini';p.textContent=(entitlement.plus?'Plus':'Free')+' · '+entitlement.remaining+' de '+entitlement.limit+' solicitações IA restantes hoje.';details.append(p);}
   if(data?.stripe_customer_id){const b=document.createElement('button');b.className='btn'+(managed?'':' alt');b.textContent='Gerenciar assinatura';b.onclick=()=>redirect('vyva-billing',{},'billing.stripe.com');actions.append(b);}
  }catch(e){status.textContent='Não foi possível consultar a assinatura. Tente novamente.';console.warn(e);}
 }
@@ -1076,5 +1081,235 @@ if(v90Return==='success'||v90Return==='cancel'){
  const notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;top:12px;left:12px;right:12px;z-index:99999;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:14px;border-radius:12px';notice.textContent=v90Return==='success'?'Checkout concluído. Consulte o status em Configurações → VYVA Plus. A confirmação depende do Stripe.':'Checkout cancelado.';const close=document.createElement('button');close.textContent=' Fechar';close.onclick=()=>notice.remove();notice.append(close);document.body.append(notice);
 }
 </script>
+<!-- VYVA 10.0 BETA — IA, benefícios, sessão, seguidores e experiências -->
+<style>
+.v100-ai-tools{padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:12px}
+.v100-ai-tools .mini{flex:1;min-width:140px;margin:0}
+.v100-toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.v100-toolgrid .panel{padding:12px 8px;text-align:center;margin:0}
+.v100-toolgrid strong{font-size:24px;display:block}
+.v100-tool-answer{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.v100-follow-empty{padding:24px 0;text-align:center}
+.v100-planbadge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-weight:700}
+@media(max-width:360px){.v100-ai-tools{gap:5px}.v100-ai-tools .pill{font-size:11px}}
+</style>
+<script>
+let v100Entitlement=null,v100Owner=null,v100QuotaPending=null,v100QuotaStamp=0,v100Epoch=0;
+function v100QuotaText(){
+ const x=v100Entitlement;
+ if(!x)return 'Consultando limite da IA…';
+ if(x.failed)return 'Limite indisponível · atualizar';
+ return (x.plus?'Plus':'Free')+' · '+x.remaining+' de '+x.limit+' solicitações IA hoje';
+}
+function v100DisplayQuota(){
+ document.querySelectorAll('[data-v100-quota]').forEach(el=>el.textContent=v100QuotaText());
+}
+function v100ApplyQuota(q){
+ if(q&&typeof q.plus==='boolean'&&Number.isFinite(q.limit)&&Number.isFinite(q.remaining)){
+  v100Entitlement=q;v100QuotaStamp=Date.now();v100DisplayQuota();
+ }
+}
+async function v100Refresh(force=false){
+ const uid=authUser?.id,epoch=v100Epoch;
+ if(!uid||!sb)return null;
+ if(!force&&v100Owner===uid&&v100Entitlement&&Date.now()-v100QuotaStamp<30000)return v100Entitlement;
+ if(v100QuotaPending)return v100QuotaPending;
+ v100Owner=uid;
+ const request=(async()=>{
+  try{
+   const {data,error}=await sb.rpc('vyva10_my_entitlement');
+   if(authUser?.id!==uid||epoch!==v100Epoch)return null;
+   if(error||!data||typeof data.plus!=='boolean')throw Error();
+   v100ApplyQuota(data);return data;
+  }catch{
+   if(authUser?.id===uid&&epoch===v100Epoch){v100Entitlement={failed:true};v100QuotaStamp=Date.now();v100DisplayQuota();}
+   return null;
+  }
+ })();
+ v100QuotaPending=request;
+ try{return await request}finally{if(v100QuotaPending===request)v100QuotaPending=null;}
+}
+async function v100FunctionError(error){
+ try{if(error?.context?.clone){const body=await error.context.clone().json();if(body&&typeof body.error==='string')return body;}}catch{}
+ return {error:'O serviço não está disponível agora. Tente novamente.'};
+}
+async function v100InvokeAI(feature,messages,preferences={}){
+ if(!authUser)throw Error('Entre na sua conta.');
+ const uid=authUser.id,epoch=v100Epoch;
+ const {data,error}=await sb.functions.invoke('vyva-ai',{body:{feature,messages,preferences}});
+ if(authUser?.id!==uid||epoch!==v100Epoch)throw Error('Sessão encerrada.');
+ if(error){
+  const parsed=await v100FunctionError(error);
+  if(parsed.quota)v100ApplyQuota(parsed.quota);
+  if(parsed.code==='PLUS_REQUIRED'||parsed.code==='DAILY_LIMIT')await v100Refresh(true);
+  throw Error(parsed.error);
+ }
+ if(typeof data?.reply!=='string'||!data.reply.trim())throw Error('Não recebi uma resposta. Tente novamente.');
+ v100ApplyQuota(data.quota);return data;
+}
+function v100Preferences(){return {
+ routine:String(state.routine||'').slice(0,400),
+ interests:String(state.interests||'').slice(0,400),
+ budget:String(state.budget||'').slice(0,100)
+};}
+/* Conversa preserva a apresentação progressiva e mostra os erros reais do serviço. */
+askAI=async function(question){
+ const q=String(question||'').trim().slice(0,3000);
+ if(!q||vyvaAiBusy||!authUser)return;
+ const uid=authUser.id,epoch=v100Epoch;
+ vyvaAiBusy=true;state.messages.push({mine:true,text:q});aiDraft='';if($('aimsg'))$('aimsg').value='';save();render();vyScroll();
+ try{
+  const result=await v100InvokeAI('chat',state.messages.filter(m=>!m.error).slice(-16).map(m=>({role:m.mine?'user':'assistant',content:String(m.text).slice(0,3000)})),v100Preferences());
+  const reply=result.reply;
+  for(let n=0;n<reply.length;n+=12){
+   if(authUser?.id!==uid||epoch!==v100Epoch)return;
+   const el=$('vytyping');if(page!=='ai'||!el)break;
+   el.innerHTML=vyFormat(reply.slice(0,n+12));vyScroll();await new Promise(r=>setTimeout(r,18));
+  }
+  if(authUser?.id===uid&&epoch===v100Epoch){state.messages.push({mine:false,text:reply});save();}
+ }catch(error){
+  if(authUser?.id===uid&&epoch===v100Epoch){state.messages.push({mine:false,error:true,text:error.message||'Não foi possível responder agora.'});save();}
+ }finally{
+  if(epoch===v100Epoch){vyvaAiBusy=false;if(page==='ai'){render();vyScroll();}}
+ }
+};
+generateDailyAI=async function(){
+ if(dailyAIBusy||!authUser)return;
+ const uid=authUser.id,epoch=v100Epoch;dailyAIBusy=true;
+ const button=document.querySelector('button[onclick="generateDailyAI()"]');if(button){button.disabled=true;button.textContent='Gerando ideia…';}
+ try{
+  const result=await v100InvokeAI('daily',[{role:'user',content:'Sugira uma experiência para hoje em uma frase curta. Tempo: '+ideaTime+' minutos. Orçamento: R$ '+ideaBudget+'. Categoria: '+ideaCategory+'.'}],v100Preferences());
+  if(authUser?.id!==uid||epoch!==v100Epoch)return;
+  dailyAI={owner:uid,text:result.reply};render();
+ }catch(error){if(epoch===v100Epoch)toast(error.message);}
+ finally{if(epoch===v100Epoch)dailyAIBusy=false;if(button?.isConnected){button.disabled=false;button.textContent='✦ Gerar experiência com IA';}}
+};
+/* Planejamento e retrospectiva são gerados apenas para Plus verificado no servidor. */
+async function v100Tool(feature){
+ if(!authUser)return;
+ const uid=authUser.id,epoch=v100Epoch,{d,content}=v7Dialog(feature==='planner'?'Planeje uma experiência':'Sua retrospectiva com IA');
+ content.textContent='Verificando assinatura…';
+ const entitlement=await v100Refresh(true);
+ if(!d.isConnected||authUser?.id!==uid||epoch!==v100Epoch)return;
+ content.replaceChildren();
+ if(!entitlement||entitlement.failed){content.textContent='Não foi possível verificar a assinatura. Tente novamente.';return;}
+ if(!entitlement.plus){
+  const p=document.createElement('p');p.textContent='Com o Plus, você recebe planos personalizados, uma retrospectiva mensal com IA e 50 solicitações por dia.';
+  const b=document.createElement('button');b.className='btn';b.textContent='Conhecer VYVA Plus';b.onclick=()=>{d.close();v90Plans();};content.append(p,b);return;
+ }
+ const form=document.createElement('form');
+ if(feature==='planner'){
+  form.innerHTML='<label class="label">O que você gostaria de viver?</label><textarea class="field" name="goal" rows="3" maxlength="400" required placeholder="Ex.: quero sair da rotina neste fim de semana"></textarea><label class="label">Quanto tempo você tem?</label><input class="field" name="time" maxlength="80" placeholder="Ex.: 2 horas"><label class="label">Orçamento</label><input class="field" name="budget" maxlength="80" placeholder="Ex.: R$ 30"><button class="btn" type="submit">Criar plano</button>';
+ }else form.innerHTML='<p>A IA vai usar apenas as contagens de experiências deste mês, sem enviar seus títulos ao provedor.</p><button class="btn" type="submit">Gerar retrospectiva</button>';
+ const out=document.createElement('div');out.className='v100-tool-answer';out.setAttribute('role','status');
+ content.append(form,out);
+ form.onsubmit=async e=>{
+  e.preventDefault();if(authUser?.id!==uid||epoch!==v100Epoch)return;
+  const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;out.textContent='Preparando…';
+  const goal=feature==='planner'?form.elements.goal.value.trim():'';
+  const question=feature==='planner'?'Objetivo: '+goal+'; tempo: '+form.elements.time.value+'; orçamento: '+form.elements.budget.value:'Faça uma retrospectiva breve com as contagens verificadas deste mês.';
+  try{
+   const r=await v100InvokeAI(feature,[{role:'user',content:question}],feature==='planner'?v100Preferences():{});
+   if(!d.isConnected||epoch!==v100Epoch)return;
+   out.replaceChildren();
+   if(feature==='retrospective'&&r.summary){
+    const grid=document.createElement('div');grid.className='v100-toolgrid';
+    for(const [label,num] of [['Criadas',r.summary.created],['Vividas',r.summary.completed],['Agendadas',r.summary.planned]]){
+     const card=document.createElement('div');card.className='panel';const n=document.createElement('strong');n.textContent=String(num??0);const t=document.createElement('small');t.textContent=label;card.append(n,t);grid.append(card);
+    }
+    out.append(grid);
+    if(r.summary.legacy_completed_unknown_date){const p=document.createElement('p');p.className='mini';p.textContent='Experiências antigas sem data de conclusão não entram na contagem mensal.';out.append(p);}
+   }
+   const answer=document.createElement('p');answer.textContent=r.reply;out.append(answer);
+   if(feature==='planner'){
+    const add=document.createElement('button');add.type='button';add.className='btn alt';add.textContent='Salvar em Quero viver';
+    add.onclick=async()=>{
+     if(epoch!==v100Epoch||add.disabled)return;add.disabled=true;
+     try{const {error}=await sb.from('experiences').insert({creator_id:uid,title:goal.slice(0,120)||'Meu plano VYVA',description:r.reply.slice(0,3000),status:'want',visibility:'private'});if(error)throw error;d.close();tab='Quero viver';go('life');await loadCloud();toast('Plano salvo!');}catch{toast('Não foi possível salvar. Tente novamente.');add.disabled=false;}
+    };out.append(add);
+   }
+  }catch(error){if(d.isConnected&&epoch===v100Epoch)out.textContent=error.message||'Não foi possível gerar.';}
+  finally{if(button.isConnected)button.disabled=false;}
+ };
+}
+const v100AiBase=ai;
+ai=function(){return v100AiBase().replace('<div class="chat-messages" id="chatmessages">','<div class="v100-ai-tools"><button class="pill" data-v100-quota onclick="v100Refresh(true)">'+esc(v100QuotaText())+'</button><button class="pill" onclick="v100Tool(\'planner\')">Planejar</button><button class="pill" onclick="v100Tool(\'retrospective\')">Retrospectiva</button></div><div class="chat-messages" id="chatmessages">');};
+const v100RetroBase=retrospective;
+retrospective=function(){return v100RetroBase().replace('<h1 class="heading">Sua retrospectiva</h1>','<h1 class="heading">Sua retrospectiva</h1><button class="btn alt" onclick="v100Tool(\'retrospective\')">Reflexão mensal com IA · Plus</button>');};
+const v100SettingsBase=settings;
+settings=function(){return v100SettingsBase().replace('VYVA Plus · assinatura','VYVA Plus · assinatura e benefícios');};
+/* Lista real de seguidores: consulta por ID em vez da lista geral truncada do feed. */
+let v100Followers=null,v100FollowSeq=0;
+showFollowerList=function(id,type){
+ if(!authUser||!v75UUID.test(id)||!['followers','following'].includes(type))return;
+ const seq=++v100FollowSeq;
+ v100Followers={id,type,rows:[],loading:false,more:true,error:false,seq};
+ followerView={id,type};go('followers-list');v100LoadFollowers(seq);
+};
+async function v100LoadFollowers(seq){
+ const view=v100Followers,uid=authUser?.id,epoch=v100Epoch;
+ if(!uid||!view||view.seq!==seq||view.loading||!view.more)return;
+ view.loading=true;view.error=false;if(page==='followers-list')render();
+ const f=view.type==='followers'?'follower_id':'following_id',where=view.type==='followers'?'following_id':'follower_id';
+ try{
+  const offset=view.rows.length;
+  const {data,error}=await sb.from('follows').select(f).eq(where,view.id).order(f).range(offset,offset+49);
+  if(error)throw error;if(epoch!==v100Epoch||v100Followers!==view)return;
+  const rows=(data||[]).map(x=>x[f]);
+  if(rows.length){
+   const profiles=await sb.from('profiles').select('id,display_name,username,avatar_path').in('id',rows);
+   if(epoch!==v100Epoch||v100Followers!==view)return;
+   if(profiles.error)throw profiles.error;
+   for(const p of profiles.data||[])cloud.profiles[p.id]=p;
+  }
+  view.rows.push(...rows);view.more=rows.length===50;
+ }catch{if(epoch===v100Epoch&&v100Followers===view)view.error=true;}
+ finally{if(epoch===v100Epoch&&v100Followers===view){view.loading=false;if(page==='followers-list')render();}}
+}
+followerList=function(){
+ const v=v100Followers;
+ if(!v)return '<div class="section"><p>Lista indisponível.</p></div>';
+ const back=v.id===authUser?.id?"go('profile')":"openOtherProfile('"+v.id+"')";
+ const rows=v.rows.filter(id=>!cloud.blocked.includes(id)).map(id=>{
+  const p=cloud.profiles[id]||{},name=p.display_name||p.username||'Usuário VYVA';
+  return '<button class="setting-row" onclick="openOtherProfile(\''+id+'\')"><img src="'+esc(avatarUrl(p.avatar_path))+'" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><span>'+esc(name)+(p.username?'<small class="mini" style="display:block">@'+esc(p.username)+'</small>':'')+'</span>'+icon('chevron')+'</button>';
+ }).join('');
+ return '<div class="section"><button class="setting-back" onclick="'+back+'">← Voltar</button><h1 class="heading">'+(v.type==='followers'?'Seguidores':'Seguindo')+'</h1>'+rows+
+ (v.loading?'<p class="sub" role="status">Carregando…</p>':v.error?'<p class="sub">Não foi possível carregar a lista.</p><button class="btn alt" onclick="v100LoadFollowers('+v.seq+')">Tentar novamente</button>':v.more?'<button class="btn alt" onclick="v100LoadFollowers('+v.seq+')">Ver mais</button>':!rows?'<p class="sub v100-follow-empty">Nenhuma pessoa nesta lista.</p>':'')+'</div>';
+};
+/* Limpeza de estado privado ao entrar/sair, sem apagar dados do banco. */
+function v100ResetSession(){
+ v100Epoch++;v100Entitlement=null;v100QuotaPending=null;v100Owner=null;v100QuotaStamp=0;v100Followers=null;v100FollowSeq++;
+ Object.assign(cloud,{blocked:[],muted:[],instantes:[],posts:[],experiences:[],likes:{},saved:{},comments:{},profiles:{},following:[],publicExperiences:[],socialFollows:[],ready:false});
+ Object.assign(social,{likes:[],comments:[],requests:[],messages:[],notifications:[],reposts:[],chatWith:null,openExperience:null});
+ mindful.enabled=false;mindful.storyLikes=[];v82Request++;v82Owner=null;v82Data=null;v82Tab='posts';
+ v75Preview.clear();v75PreviewOwner=null;sharedPostForChat=null;dailyAI=null;dailyAIBusy=false;vyvaAiBusy=false;
+ v81List=[];v81Index=0;followerView=null;selectedProfileId=null;selectedPostId=null;activeExperience=null;
+ state.messages=[];aiDraft='';v80Audio?.pause();v80Audio=null;v88HomeTab='social';
+}
+const v100AcceptBase=cloudAcceptUser;
+cloudAcceptUser=async function(user){
+ if(authUser?.id!==user.id)v100ResetSession();
+ await v100AcceptBase(user);
+ if(authUser?.id===user.id)await v100Refresh(true);
+};
+if(sb)sb.auth.onAuthStateChange(event=>{
+ if(event==='SIGNED_OUT'){v100ResetSession();document.querySelectorAll('dialog[open]').forEach(d=>d.close());render();}
+});
+const v100RenderBase=render;
+render=function(){
+ const draft=page==='ai'&&$('aimsg')?.value;
+ const hadFocus=page==='ai'&&document.activeElement?.id==='aimsg';
+ v100RenderBase();
+ if(draft&&page==='ai'&&$('aimsg')){$('aimsg').value=draft;if(hadFocus)$('aimsg').focus();}
+ if(authUser&&page==='ai'){v100DisplayQuota();void v100Refresh();}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&authUser)void v100Refresh(true);});
+/* Instalação no celular: usa o SW do projeto, sem pedir permissão de push automaticamente. */
+if(location.protocol==="https:"&&"serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+/* Só iniciar após todas as versões e funções estarem declaradas. */
+initAuth();
+</script>
+
 </body>
 </html>
